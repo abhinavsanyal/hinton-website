@@ -15,10 +15,17 @@ import { SiteOverlays } from "@/components/common/site-overlays";
 import "@/app/globals.css";
 import { Analytics } from "@/components/analytics/analytics";
 
-export const metadata: Metadata = generateMetadata({
-  title: "AI Filmmaking Studio & AI Video Production Company | Hinton Studios, Bengaluru",
-  description: "Human-directed AI video production in Bengaluru. Explore Hinton Studios’ TV commercials, brand films, product videos, animation and vertical micro-dramas."
-});
+export const metadata: Metadata = {
+  ...generateMetadata({
+    title: "AI Filmmaking Studio & AI Video Production Company | Hinton Studios, Bengaluru",
+    description: "Human-directed AI video production in Bengaluru. Explore Hinton Studios’ TV commercials, brand films, product videos, animation and vertical micro-dramas."
+  }),
+  verification: {
+    other: {
+      "business-profile-verification": "Al7xbxp7I6hqgqfd5BeZErLFTcR8TBOBlSNMHkDp9d0",
+    },
+  },
+};
 export const viewport: Viewport = generateViewport();
 
 export default function RootLayout({

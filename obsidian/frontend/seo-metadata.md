@@ -5,6 +5,8 @@ updated: 2026-05-21
 
 # SEO & Metadata
 
+The root layout sets `verification.other` for the sitewide `business-profile-verification` meta tag. Check the production HTML head after deployment.
+
 ## Site config
 
 `src/lib/site.ts` (`siteConfig`) is the **single source of truth** for SEO —
