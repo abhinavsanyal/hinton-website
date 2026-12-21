@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   }),
   verification: {
     other: {
-      "business-profile-verification": "Al7xbxp7I6hqgqfd5BeZErLFTcR8TBOBlSNMHkDp9d0",
+      "business-profile-verification": "4AqHYoOXRtfHqE-l0C1r1owfY8rzna6ijYHH06welVY",
     },
   },
 };
