@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { generateMetadata } from "@/utils/seo/generate-page-metadata";
@@ -6,6 +7,20 @@ import { siteConfig } from "@/lib/site";
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+/**
+ * Draft commercial pages are available on Vercel Preview deployments for
+ * stakeholder review. They intentionally return 404 in production until
+ * the relevant commercial and client approvals are complete.
+ */
+export function assertDiscoverabilityDraftPreview() {
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.VERCEL_ENV !== "preview"
+  ) {
+    notFound();
+  }
 }
 
 export function createDiscoverabilityDraftMetadata({
