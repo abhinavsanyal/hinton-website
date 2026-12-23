@@ -668,84 +668,109 @@ serviceEntries.push(
   "slug": "ai-animation",
   "navLabel": "AI Animation",
   "navBlurb": "2D and 3D characters, worlds and ideas in motion",
-  "eyebrow": "AI Animation",
+  "eyebrow": "2D and 3D AI animation studio",
   "headingLines": [
-    "AI Animation"
+    "2D & 3D Animation",
+    "characters, worlds and stories"
   ],
-  "lede": "AI-assisted animation for explainers, branded stories and entertainment. Hinton develops style, character references and editorial rhythm around the story you need to tell.",
-  "metaTitle": "AI Animation Studio in Bengaluru",
-  "metaDescription": "AI-assisted animation for explainers, branded stories and entertainment. Hinton develops style, character references and editorial rhythm around the story you need to tell.",
+  "lede": "Hinton Studios produces 2D and 3D animation for brands, stories and entertainment — from character-led mascot series and branded films to explainers and title sequences. Human creative direction shapes the style and story, with AI-assisted execution used where it serves the project.",
+  "metaTitle": "2D & 3D Animation Studio | Hinton Studios",
+  "metaDescription": "2D and 3D animation for character-led series, brand films, explainers and title sequences. Human-directed production by Hinton Studios, Bengaluru.",
   "intro": {
-    "heading": "Choose the animation language that serves the story",
+    "heading": "Build a character, a world or a visual language",
     "body": [
-      "Animation can explain an invisible process, build a fictional world or give a brand its own character. We establish the visual rules before production: shapes, palettes, movement, shot design and the intended balance between stylisation and realism.",
-      "Character sheets and approved keyframes guide each sequence. Human review catches changing proportions, costume drift and inconsistent screen direction. Complex movement may need conventional animation or compositing alongside generated footage."
+      "Animation can give a brand a recognisable character, make a complex idea easier to understand or create a complete world for a story. Hinton develops 2D and 3D animation around the purpose, audience and visual style of the brief.",
+      "The work can include character and mascot development, branded animation, animated stories, explainers and title sequences. We establish the visual direction, character proportions, colour language and movement rules before production.",
+      "Human review checks character design, movement and visual continuity across scenes. The production approach is selected for the project, using AI-assisted techniques alongside other animation and finishing methods where appropriate."
     ]
   },
   "stats": [
     {
-      "value": "Human-led",
-      "label": "Creative direction"
+      "value": "2D + 3D",
+      "label": "Animation formats"
     },
     {
-      "value": "Brief-first",
-      "label": "Production planning"
+      "value": "Character-led",
+      "label": "Mascots and story worlds"
     },
     {
-      "value": "Multi-format",
-      "label": "Delivery options"
+      "value": "Brand-ready",
+      "label": "Films and title sequences"
+    },
+    {
+      "value": "Reference-led",
+      "label": "Design and continuity reviews"
     }
   ],
   "media": [],
   "pipeline": [
     {
       "title": "Define the brief",
-      "body": "Agree the audience, message, references, rights and delivery requirements."
+      "body": "Agree the audience, story purpose, animation format, references, rights and delivery requirements."
     },
     {
-      "title": "Approve the treatment",
-      "body": "Review scripts and visual references before committing to the full production."
+      "title": "Develop the visual style",
+      "body": "Set the art direction, palette, materials, proportions and movement language for the project."
+    },
+    {
+      "title": "Design characters and worlds",
+      "body": "Create character, mascot and environment references that guide the visual identity of every sequence."
+    },
+    {
+      "title": "Storyboard and plan movement",
+      "body": "Map scenes, actions, camera choices and timing before full animation production."
     },
     {
       "title": "Produce and review",
-      "body": "Develop the footage and refine continuity, product details and editorial rhythm."
+      "body": "Develop the 2D or 3D sequences and review character design, movement and continuity throughout."
     },
     {
       "title": "Finish and deliver",
-      "body": "Review the grade, sound, captions and agreed format versions."
+      "body": "Complete editing, colour, titles and sound for the formats agreed in the production brief."
     }
   ],
   "deliverables": [
     {
-      "title": "Style frames and character references",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "Character and world design",
+      "body": "Character sheets, mascot references, environment concepts and approved visual direction."
     },
     {
-      "title": "Animated sequences",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "2D and 3D animated sequences",
+      "body": "Animated scenes and sequences produced to the agreed style, runtime and format."
     },
     {
-      "title": "Sound-designed final edits",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "Brand animation and title sequences",
+      "body": "Branded motion pieces, animated identities, title treatments and supporting visual assets."
+    },
+    {
+      "title": "Finished edits",
+      "body": "Edited animation with colour, sound design and delivery versions agreed for the project."
     }
   ],
   "faqs": [
     {
-      "question": "What do you need to estimate the project?",
-      "answer": "Share your brief, desired duration, reference films, brand assets, delivery formats and target date. We recommend a production approach and quote the agreed scope."
+      "question": "What types of animation does Hinton Studios produce?",
+      "answer": "The studio works across 2D and 3D animation, including character-led stories, mascot series, branded films, explainers and title sequences. The right format is chosen for the brief."
     },
     {
-      "question": "Can this be adapted for several markets?",
-      "answer": "We can plan subtitles, voiceover and alternate edits. Language review, usage rights and local requirements should be agreed before production."
+      "question": "Can you create a mascot or recurring character for a brand?",
+      "answer": "Yes. Character development can establish the design, proportions, expressions, movement and visual references needed to use a mascot across a series of brand assets or episodes."
+    },
+    {
+      "question": "Do you produce animation for brand films and titles?",
+      "answer": "Yes. The scope can include branded animation, animated sequences, title design and supporting visual assets for a film, campaign or other agreed use."
+    },
+    {
+      "question": "How do you keep characters consistent across scenes?",
+      "answer": "Approved character and style references guide production. Human review checks proportions, appearance, movement and continuity as scenes are developed."
     }
   ],
   "related": [
     "ai-tvc-production",
-    "brand-and-product-films",
+    "ai-brand-films",
     "vertical-micro-dramas"
   ]
 },
-{
   "slug": "ai-vfx-cgi",
   "navLabel": "AI VFX & CGI",
   "navBlurb": "Impossible scenes, carefully finished",
