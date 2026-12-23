@@ -771,6 +771,7 @@ serviceEntries.push(
     "vertical-micro-dramas"
   ]
 },
+{
   "slug": "ai-vfx-cgi",
   "navLabel": "AI VFX & CGI",
   "navBlurb": "Impossible scenes, carefully finished",
