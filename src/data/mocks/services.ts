@@ -996,86 +996,102 @@ serviceEntries.push({
   "navBlurb": "Long-form storytelling, from screenplay and previz to the finished film",
   "eyebrow": "AI feature film production",
   "headingLines": [
-    "Big stories.",
-    "Feature-length ambition."
+    "AI Feature Films",
+    "from script to final delivery"
   ],
-  "lede": "Hinton Studios develops AI feature films and hybrid narrative productions, combining human-led writing and direction with AI-assisted visual development, previsualisation and production.",
-  "metaTitle": "AI Feature Film Production & Previsualisation",
-  "metaDescription": "Develop an AI feature film with Hinton Studios: screenplay development, visual worlds, character continuity, previsualisation, editing and sound. Discuss your film.",
+  "lede": "Hinton Studios develops and produces AI feature films for filmmakers, production houses and storytellers, from screenplay and visual development through editing, colour, VFX, sound and music. Projects can be fully AI-led or hybrid, including client-supplied live-action footage, with 1080p or 4K delivery scoped to the film.",
+  "metaTitle": "AI Feature Film Production Company | Hinton Studios",
+  "metaDescription": "AI feature film production from script and previz to edit, colour, VFX, sound and music. Fully AI-led or hybrid projects with 1080p or 4K delivery.",
   "intro": {
-    "heading": "A film begins with a story worth telling",
+    "heading": "From screenplay to a finished film",
     "body": [
-      "We work with filmmakers, producers and storytellers to turn a screenplay or early concept into a practical production plan. The first step is understanding the story, its audience, its visual ambition and the resources needed to deliver it.",
-      "Our approach brings together script development, character and environment design, previsualisation, AI-assisted sequences and a considered edit. Some projects suit an AI-led pipeline; others benefit from live action, animation or a hybrid approach. We establish that approach through a treatment and proof of concept.",
-      "Long-form work demands continuity across scenes. We plan recurring characters, locations, visual references, shot language and review milestones before committing to full production. Rights, voice permissions, delivery requirements and the final scope are agreed for each film."
+      "Feature-film production needs more than a set of generated shots. We work with filmmakers, production houses and storytellers to plan the story, audience, visual ambition and practical production scope before full production begins.",
+      "The workflow can be fully AI-led or hybrid. Where the project calls for it, Hinton can integrate client-supplied live-action footage with AI-generated environments, characters or sequences. The production approach is agreed through a treatment and, where useful, a proof of concept.",
+      "The pipeline can cover screenplay development, visual development, previsualisation, production, VFX, picture editing, colour, sound design and music. Character, location, shot and lighting continuity are reviewed across scenes, with 1080p or 4K masters delivered to the agreed brief."
     ]
   },
   "stats": [
     {
-      "value": "Story first",
-      "label": "Human writing and direction"
+      "value": "AI-led / hybrid",
+      "label": "Production approach"
     },
     {
-      "value": "Long form",
-      "label": "Feature-length narratives"
+      "value": "1080p / 4K",
+      "label": "Delivery masters"
     },
     {
-      "value": "Hybrid",
-      "label": "AI, live action and animation"
+      "value": "End to end",
+      "label": "Script to final delivery"
     },
     {
-      "value": "Scene by scene",
-      "label": "Continuity and editorial review"
+      "value": "Human-directed",
+      "label": "Creative and editorial decisions"
     }
   ],
   "media": [
-{ src: allContent("Nishiddham-previz[4mins].mov"), label: "Nishiddham — previsualisation", meta: "Narrative previz · 2026" },
-{ src: allContent("Superstar-previz[3mins].mov"), label: "Superstar — previsualisation", meta: "Narrative previz · 2026" }
-],
+    { src: allContent("Nishiddham-previz[4mins].mov"), label: "Nishiddham — previsualisation", meta: "Narrative previz · 2026" },
+    { src: allContent("Superstar-previz[3mins].mov"), label: "Superstar — previsualisation", meta: "Narrative previz · 2026" }
+  ],
   "pipeline": [
     {
-      "title": "Develop the story",
-      "body": "Share a synopsis, screenplay or treatment. We review the narrative, intended audience and production ambitions."
+      "title": "Story and screenplay",
+      "body": "Start with a synopsis, screenplay or treatment. Agree the narrative, intended audience and creative brief."
     },
     {
-      "title": "Build the visual world",
-      "body": "Define characters, locations and look references, then test a representative scene or sequence."
+      "title": "Visual development and previz",
+      "body": "Develop character and environment references, shot language and representative scenes before full production."
     },
     {
-      "title": "Plan and produce",
-      "body": "Lock the agreed screenplay, shot plan and review milestones. Produce sequences with continuity checks throughout."
+      "title": "Choose the production approach",
+      "body": "Plan a fully AI-led or hybrid workflow, including how client-supplied live-action footage will be used where required."
     },
     {
-      "title": "Edit, sound and finish",
-      "body": "Bring the film together through picture editing, sound design, music, grading and agreed delivery masters."
+      "title": "Produce with continuity reviews",
+      "body": "Build sequences against approved references and review character, location, lighting and shot continuity scene by scene."
+    },
+    {
+      "title": "Edit and finish",
+      "body": "Complete picture editing, VFX, colour grading, sound design and music as scoped for the film."
+    },
+    {
+      "title": "Deliver the masters",
+      "body": "Prepare the approved final film and agreed versions in 1080p or 4K delivery formats."
     }
   ],
   "deliverables": [
     {
       "title": "Treatment and production roadmap",
-      "body": "An agreed creative approach, scope and staged production plan."
+      "body": "An agreed creative approach, scope, production method and staged review plan."
     },
     {
       "title": "Visual development and previz",
-      "body": "Character references, world design and selected scene previsualisation."
+      "body": "Character references, environment design, shot planning and selected scene previsualisation."
     },
     {
-      "title": "Film and delivery masters",
-      "body": "Edited sequences or a complete film, with sound, grade and formats as scoped."
+      "title": "Edited film and VFX",
+      "body": "Produced sequences or a complete film, with picture editing and visual effects as agreed."
+    },
+    {
+      "title": "Colour, sound and delivery masters",
+      "body": "Colour grading, sound design, music and 1080p or 4K masters within the approved scope."
     }
   ],
   "faqs": [
     {
-      "question": "Can you help if I only have an idea?",
-      "answer": "Yes. Start with a synopsis or a short conversation. We can scope story development, a treatment or a proof of concept before a full production commitment."
+      "question": "Can Hinton Studios produce a complete AI feature film?",
+      "answer": "Hinton works with filmmakers and production partners on feature-film projects from screenplay and visual development through production and final delivery. Scope, feasibility, rights and schedule are agreed after reviewing the film."
     },
     {
-      "question": "Do you produce complete feature films?",
-      "answer": "Yes. We discuss complete AI-led and hybrid feature film productions as well as individual sequences and previsualisation. Scope, feasibility, rights and a realistic schedule are agreed after reviewing the script."
+      "question": "Can you combine AI-generated sequences with live-action footage?",
+      "answer": "Yes. A project can use a fully AI-led or hybrid approach, including client-supplied live-action footage. The workflow is planned around the source material, creative requirements and final delivery."
     },
     {
-      "question": "Can AI be combined with a live-action production?",
-      "answer": "Yes. We can plan visual development, environments, animation or selected sequences around live-action material, with the approach tested against your delivery requirements."
+      "question": "What does feature-film production include?",
+      "answer": "Depending on the agreed scope, work can include screenplay development, visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music."
+    },
+    {
+      "question": "Can you deliver a feature film in 4K?",
+      "answer": "Final delivery can be scoped for 1080p or 4K. The required master, versions and technical specifications are agreed during production planning."
     }
   ],
   "related": [
