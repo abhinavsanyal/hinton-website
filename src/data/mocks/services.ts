@@ -1086,6 +1086,116 @@ serviceEntries.push({
   ]
 });
 
+serviceEntries.push({
+  "slug": "ai-short-films",
+  "navLabel": "AI Short Films",
+  "navBlurb": "Short-form stories, from script and direction to the finished film",
+  "eyebrow": "AI short film production",
+  "headingLines": [
+    "AI Short Films",
+    "from script to final cut"
+  ],
+  "lede": "Hinton Studios develops and produces AI short films for filmmakers and production partners, from script and visual development through production, editing, colour, VFX, sound and music. Projects can be fully AI-led or hybrid, including client-supplied live-action footage, with 1080p or 4K delivery agreed for the brief.",
+  "metaTitle": "AI Short Film Production Company | Hinton Studios",
+  "metaDescription": "AI short film production from script and visual development to edit, colour, VFX, sound and music. Fully AI-led or hybrid workflows, with 1080p/4K delivery.",
+  "intro": {
+    "heading": "Short films, directed by filmmakers and enabled by AI",
+    "body": [
+      "A short film needs a complete visual and emotional arc, even when its runtime is brief. Hinton works with filmmakers and production partners to develop the script, visual language and production plan before moving into the film itself.",
+      "The production can be fully AI-led or hybrid. When a project requires it, client-supplied live-action footage can be combined with AI-generated environments, characters or selected sequences. The approach is chosen around the story and agreed before production.",
+      "Human direction guides performance, camera movement, blocking and continuity. The pipeline can include visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music, with final delivery scoped for 1080p or 4K."
+    ]
+  },
+  "stats": [
+    {
+      "value": "AI-led / hybrid",
+      "label": "Production approach"
+    },
+    {
+      "value": "Script to screen",
+      "label": "End-to-end workflow"
+    },
+    {
+      "value": "1080p / 4K",
+      "label": "Delivery masters"
+    },
+    {
+      "value": "Human-directed",
+      "label": "Creative and editorial control"
+    }
+  ],
+  "media": [],
+  "pipeline": [
+    {
+      "title": "Script and creative brief",
+      "body": "Review the screenplay, synopsis or initial idea, then agree the intended audience, tone and production requirements."
+    },
+    {
+      "title": "Visual development",
+      "body": "Define the film's visual language, characters, environments, references and representative shots."
+    },
+    {
+      "title": "Previsualisation and production plan",
+      "body": "Plan the sequence, camera choices, blocking and continuity, and test the agreed production approach where needed."
+    },
+    {
+      "title": "Film production",
+      "body": "Create the film through a fully AI-led or hybrid workflow, with human direction and continuity reviews throughout."
+    },
+    {
+      "title": "Post-production",
+      "body": "Complete picture editing, VFX, colour grading, sound design and music according to the approved scope."
+    },
+    {
+      "title": "Final delivery",
+      "body": "Prepare the final film and agreed versions in 1080p or 4K, with delivery specifications confirmed during planning."
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Script treatment and production plan",
+      "body": "An agreed creative direction, workflow, scope and production roadmap."
+    },
+    {
+      "title": "Visual development and previsualisation",
+      "body": "Character and environment references, shot planning and selected scene tests."
+    },
+    {
+      "title": "Edited short film",
+      "body": "A finished short film or agreed sequence, produced through the approved AI-led or hybrid approach."
+    },
+    {
+      "title": "Post-production and masters",
+      "body": "VFX, colour, sound design, music and 1080p or 4K delivery versions as scoped."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Hinton Studios produce a complete AI short film?",
+      "answer": "Yes. The studio can work from a script or early concept through visual development, production, editing and final delivery. The scope and schedule are agreed after reviewing the brief."
+    },
+    {
+      "question": "Can a short film combine AI-generated scenes with live-action footage?",
+      "answer": "Yes. A film can use a fully AI-led or hybrid workflow, including client-supplied live-action footage. The production plan defines how the different elements will work together."
+    },
+    {
+      "question": "What does short-film production include?",
+      "answer": "Depending on the brief, the workflow can include script development, visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music."
+    },
+    {
+      "question": "Can you deliver a short film in 4K?",
+      "answer": "Final delivery can be scoped for 1080p or 4K. The master format, versions and technical specifications are agreed during production planning."
+    }
+  ],
+  "related": [
+    "ai-feature-films",
+    "ai-storyboards-and-moodboards",
+    "ai-vfx-cgi",
+    "ai-animation"
+  ]
+});
+
+
 // Keep animation examples and production detail when consolidating the old hub.
 const animation = serviceEntries.find(service => service.slug === "ai-animation");
 const previousAnimation = serviceEntries.find(service => service.slug === "2d-and-3d-animation");
