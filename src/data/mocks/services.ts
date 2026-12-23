@@ -213,67 +213,62 @@ const serviceEntries: ServiceContent[] = [
     slug: "vertical-micro-dramas",
     navLabel: "Vertical Micro Dramas",
     navBlurb: "Mobile-first episodic series built for retention",
-    eyebrow: "AI micro drama production company",
-    headingLines: ["Micro dramas", "built for the thumb"],
+    eyebrow: "Vertical microdrama production studio",
+    headingLines: ["Vertical microdramas", "built for mobile-first stories"],
     lede:
-      "Hinton Studios is a vertical micro drama production company producing AI-generated 9:16 episodic series — 60 to 100 episodes, one to two minutes each, written for the retention curve of a mobile feed.",
-    metaTitle: "Vertical Micro Drama Production — AI Micro Drama Series Company",
+      "Hinton Studios produces mobile-first vertical microdrama series for platforms and apps. We develop episodic stories and deliver finished 9:16 episodes, with multilingual versions and a production workflow designed to maintain character and lighting continuity across a season.",
+    metaTitle: "Vertical Microdrama Production Company | Hinton Studios",
     metaDescription:
-      "AI micro drama production company producing vertical drama series for mobile-first platforms. 60–100 episode seasons, 9:16 native, written for retention. Hinton Studios, Bengaluru.",
+      "Hinton Studios produces mobile-first 9:16 microdrama series for apps and platforms, with multilingual versions and capacity for 300–500 finished minutes per month.",
     intro: {
-      heading: "What is a micro drama, and why does it work?",
+      heading: "A production partner for mobile-first episodic storytelling",
       body: [
-        "A micro drama is a vertical, mobile-native serialised story told in 60 to 100 episodes of one to two minutes each. Every episode ends on a hook. The format monetises through per-episode unlocks and ad breaks, which is why retention per episode matters more than production polish.",
-        "Traditionally a season means months of shooting on a punishing schedule. Generative AI changes the arithmetic: episodes are generated in batches against a locked character bible, so a season becomes a writing and directing problem rather than a scheduling one.",
-        "We build the character bible first — faces, wardrobe, locations and lighting states locked as reference sets — then generate episodes in blocks. That is what keeps a lead actor's face identical in episode 4 and episode 71.",
+        "A vertical microdrama is an episodic story made for phone-first viewing. Each instalment needs to move the story forward, read clearly on a small screen and give viewers a reason to continue.",
+        "At Hinton, human filmmakers direct the story and production while AI supports the visual execution. Work begins with the series format, episode beats and character references before production moves into planned batches.",
+        "Character and lighting references are maintained across scenes and episodes, with human review and finishing to protect continuity. Multilingual versions can be prepared for the platforms and audiences agreed in the brief.",
       ],
     },
     stats: [
-      { value: "60–100", label: "Episodes per season" },
-      { value: "9:16", label: "Native vertical, not a crop" },
-      { value: "60–120s", label: "Runtime per episode" },
-      { value: "1 bible", label: "Locked characters across the season" },
+      { value: "9:16", label: "Mobile-first vertical format" },
+      { value: "300–500 min", label: "Monthly finished-minute capacity" },
+      { value: "Multilingual", label: "Language versions" },
+      { value: "Continuity-led", label: "Character and lighting consistency" },
     ],
-    media: [
-      { src: `${showreel}/portfolio-2.mp4`, label: "Series Concept", meta: "Vertical Drama · Episode 01", ratio: "portrait" },
-      { src: `${showreel}/portfolio-5.mp4`, label: "Series Concept", meta: "Vertical Drama · Episode 02", ratio: "portrait" },
-      { label: "Season in development", meta: "Placeholder", ratio: "portrait" },
-      { label: "Season in development", meta: "Placeholder", ratio: "portrait" },
-    ],
+    media: [],
     pipeline: [
-      { title: "Format and hook design", body: "We map the retention curve first — where the cliffhanger falls, where the unlock sits, how episode one earns episode two." },
-      { title: "Writers' room", body: "Season arc, episode beats and the hook ladder written before any visual work starts." },
-      { title: "Character bible", body: "Faces, wardrobe, locations and lighting states locked as reference sets. This is the asset the whole season depends on." },
-      { title: "Block generation", body: "Episodes generated in blocks against the bible, so continuity holds from episode 1 to episode 100." },
-      { title: "Vertical grade and sound", body: "Graded for small screens and loud rooms — contrast and dialogue mix tuned for phone playback." },
-      { title: "Platform delivery", body: "Episode masters, thumbnails, hook clips and the trailer cut, packaged to platform spec." },
+      { title: "Format and audience", body: "Agree the platform, audience, episode format, language requirements and delivery expectations." },
+      { title: "Story and episode architecture", body: "Develop the series premise, character arcs, episode beats and the narrative progression for the season." },
+      { title: "Character and lighting references", body: "Establish approved character, wardrobe, location and lighting references to guide continuity across episodes." },
+      { title: "Batch production", body: "Produce episodes in planned groups, with human review of performance, visual continuity and story progression." },
+      { title: "Language versions", body: "Prepare the multilingual versions agreed in the production brief and review them for consistency." },
+      { title: "Finish and deliver", body: "Complete the edit, colour, sound and agreed platform delivery formats." },
     ],
     deliverables: [
-      { title: "Episode masters", body: "Full season in 9:16, delivered per episode to platform encoding specs." },
-      { title: "Character bible", body: "The locked reference set — reusable for season two without redesigning the cast." },
-      { title: "Hook clips and trailers", body: "Cut-downs built for acquisition: the first-episode hook, the season trailer and paid-social variants." },
-      { title: "Multilingual dubs", body: "Regional-language versions with AI dubbing and lipsync, the cheapest way to widen a season's audience." },
+      { title: "Vertical episode masters", body: "Finished 9:16 episodes prepared to the platform specifications agreed for the project." },
+      { title: "Character and visual references", body: "A reference set to guide character appearance, wardrobe, locations and lighting continuity." },
+      { title: "Multilingual versions", body: "Language versions planned and delivered as agreed in the brief." },
+      { title: "Series delivery assets", body: "Trailers, episode hooks and supporting cuts where included in the approved scope." },
     ],
     faqs: [
       {
-        question: "What is a vertical micro drama?",
+        question: "What is a vertical microdrama?",
         answer:
-          "A vertical micro drama is a mobile-native serialised story: 60–100 episodes of one to two minutes, shot 9:16, each ending on a cliffhanger. Viewers typically unlock later episodes through in-app purchase, so the format is written around retention.",
+          "A vertical microdrama is an episodic story created for mobile-first viewing in a vertical format. Episodes are designed to work as short instalments while contributing to a larger season narrative.",
       },
       {
-        question: "Who produces vertical micro drama series in India?",
+        question: "What production volume can Hinton Studios support?",
         answer:
-          "Hinton Studios produces AI-generated vertical micro drama seasons from Bengaluru — format design, writers' room, character bible, generation and platform delivery in one pipeline.",
+          "Hinton Studios has a stated production capacity of 300–500 finished minutes per month. The schedule for an individual project is agreed after reviewing its scripts, visual complexity, languages and delivery requirements.",
       },
       {
-        question: "How do you keep the cast consistent across 100 episodes?",
+        question: "How do you maintain character and lighting continuity?",
         answer:
-          "A character bible locks every face, wardrobe state, location and lighting condition as a reference set before generation begins. Episodes are then generated in blocks against that bible rather than prompted independently.",
+          "The production establishes approved character and lighting references before batch production. Human review checks the resulting scenes and episodes for continuity throughout the process.",
       },
       {
-        question: "How do micro dramas make money?",
+        question: "Can you provide multilingual microdrama versions?",
         answer:
-          "Mainly per-episode unlocks and in-app purchases, with ad breaks and brand integration as secondary revenue. Because revenue is per-episode, the commercial job of episode one is to make episode two feel unavoidable.",
+          "Yes. Multilingual versions can be planned as part of the production brief, with the languages and delivery requirements agreed before production.",
       },
     ],
     related: ["brand-and-product-films", "ai-storyboards-and-moodboards", "ai-tvc-production"],
@@ -668,80 +663,106 @@ serviceEntries.push(
   "slug": "ai-animation",
   "navLabel": "AI Animation",
   "navBlurb": "2D and 3D characters, worlds and ideas in motion",
-  "eyebrow": "AI Animation",
+  "eyebrow": "2D and 3D AI animation studio",
   "headingLines": [
-    "AI Animation"
+    "2D & 3D Animation",
+    "characters, worlds and stories"
   ],
-  "lede": "AI-assisted animation for explainers, branded stories and entertainment. Hinton develops style, character references and editorial rhythm around the story you need to tell.",
-  "metaTitle": "AI Animation Studio in Bengaluru",
-  "metaDescription": "AI-assisted animation for explainers, branded stories and entertainment. Hinton develops style, character references and editorial rhythm around the story you need to tell.",
+  "lede": "Hinton Studios produces 2D and 3D animation for brands, stories and entertainment — from character-led mascot series and branded films to explainers and title sequences. Human creative direction shapes the style and story, with AI-assisted execution used where it serves the project.",
+  "metaTitle": "2D & 3D Animation Studio | Hinton Studios",
+  "metaDescription": "2D and 3D animation for character-led series, brand films, explainers and title sequences. Human-directed production by Hinton Studios, Bengaluru.",
   "intro": {
-    "heading": "Choose the animation language that serves the story",
+    "heading": "Build a character, a world or a visual language",
     "body": [
-      "Animation can explain an invisible process, build a fictional world or give a brand its own character. We establish the visual rules before production: shapes, palettes, movement, shot design and the intended balance between stylisation and realism.",
-      "Character sheets and approved keyframes guide each sequence. Human review catches changing proportions, costume drift and inconsistent screen direction. Complex movement may need conventional animation or compositing alongside generated footage."
+      "Animation can give a brand a recognisable character, make a complex idea easier to understand or create a complete world for a story. Hinton develops 2D and 3D animation around the purpose, audience and visual style of the brief.",
+      "The work can include character and mascot development, branded animation, animated stories, explainers and title sequences. We establish the visual direction, character proportions, colour language and movement rules before production.",
+      "Human review checks character design, movement and visual continuity across scenes. The production approach is selected for the project, using AI-assisted techniques alongside other animation and finishing methods where appropriate."
     ]
   },
   "stats": [
     {
-      "value": "Human-led",
-      "label": "Creative direction"
+      "value": "2D + 3D",
+      "label": "Animation formats"
     },
     {
-      "value": "Brief-first",
-      "label": "Production planning"
+      "value": "Character-led",
+      "label": "Mascots and story worlds"
     },
     {
-      "value": "Multi-format",
-      "label": "Delivery options"
+      "value": "Brand-ready",
+      "label": "Films and title sequences"
+    },
+    {
+      "value": "Reference-led",
+      "label": "Design and continuity reviews"
     }
   ],
   "media": [],
   "pipeline": [
     {
       "title": "Define the brief",
-      "body": "Agree the audience, message, references, rights and delivery requirements."
+      "body": "Agree the audience, story purpose, animation format, references, rights and delivery requirements."
     },
     {
-      "title": "Approve the treatment",
-      "body": "Review scripts and visual references before committing to the full production."
+      "title": "Develop the visual style",
+      "body": "Set the art direction, palette, materials, proportions and movement language for the project."
+    },
+    {
+      "title": "Design characters and worlds",
+      "body": "Create character, mascot and environment references that guide the visual identity of every sequence."
+    },
+    {
+      "title": "Storyboard and plan movement",
+      "body": "Map scenes, actions, camera choices and timing before full animation production."
     },
     {
       "title": "Produce and review",
-      "body": "Develop the footage and refine continuity, product details and editorial rhythm."
+      "body": "Develop the 2D or 3D sequences and review character design, movement and continuity throughout."
     },
     {
       "title": "Finish and deliver",
-      "body": "Review the grade, sound, captions and agreed format versions."
+      "body": "Complete editing, colour, titles and sound for the formats agreed in the production brief."
     }
   ],
   "deliverables": [
     {
-      "title": "Style frames and character references",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "Character and world design",
+      "body": "Character sheets, mascot references, environment concepts and approved visual direction."
     },
     {
-      "title": "Animated sequences",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "2D and 3D animated sequences",
+      "body": "Animated scenes and sequences produced to the agreed style, runtime and format."
     },
     {
-      "title": "Sound-designed final edits",
-      "body": "Scope, formats and review rounds agreed in the project brief."
+      "title": "Brand animation and title sequences",
+      "body": "Branded motion pieces, animated identities, title treatments and supporting visual assets."
+    },
+    {
+      "title": "Finished edits",
+      "body": "Edited animation with colour, sound design and delivery versions agreed for the project."
     }
   ],
   "faqs": [
     {
-      "question": "What do you need to estimate the project?",
-      "answer": "Share your brief, desired duration, reference films, brand assets, delivery formats and target date. We recommend a production approach and quote the agreed scope."
+      "question": "What types of animation does Hinton Studios produce?",
+      "answer": "The studio works across 2D and 3D animation, including character-led stories, mascot series, branded films, explainers and title sequences. The right format is chosen for the brief."
     },
     {
-      "question": "Can this be adapted for several markets?",
-      "answer": "We can plan subtitles, voiceover and alternate edits. Language review, usage rights and local requirements should be agreed before production."
+      "question": "Can you create a mascot or recurring character for a brand?",
+      "answer": "Yes. Character development can establish the design, proportions, expressions, movement and visual references needed to use a mascot across a series of brand assets or episodes."
+    },
+    {
+      "question": "Do you produce animation for brand films and titles?",
+      "answer": "Yes. The scope can include branded animation, animated sequences, title design and supporting visual assets for a film, campaign or other agreed use."
+    },
+    {
+      "question": "How do you keep characters consistent across scenes?",
+      "answer": "Approved character and style references guide production. Human review checks proportions, appearance, movement and continuity as scenes are developed."
     }
   ],
   "related": [
     "ai-tvc-production",
-    "brand-and-product-films",
+    "ai-brand-films",
     "vertical-micro-dramas"
   ]
 },
@@ -996,86 +1017,102 @@ serviceEntries.push({
   "navBlurb": "Long-form storytelling, from screenplay and previz to the finished film",
   "eyebrow": "AI feature film production",
   "headingLines": [
-    "Big stories.",
-    "Feature-length ambition."
+    "AI Feature Films",
+    "from script to final delivery"
   ],
-  "lede": "Hinton Studios develops AI feature films and hybrid narrative productions, combining human-led writing and direction with AI-assisted visual development, previsualisation and production.",
-  "metaTitle": "AI Feature Film Production & Previsualisation",
-  "metaDescription": "Develop an AI feature film with Hinton Studios: screenplay development, visual worlds, character continuity, previsualisation, editing and sound. Discuss your film.",
+  "lede": "Hinton Studios develops and produces AI feature films for filmmakers, production houses and storytellers, from screenplay and visual development through editing, colour, VFX, sound and music. Projects can be fully AI-led or hybrid, including client-supplied live-action footage, with 1080p or 4K delivery scoped to the film.",
+  "metaTitle": "AI Feature Film Production Company | Hinton Studios",
+  "metaDescription": "AI feature film production from script and previz to edit, colour, VFX, sound and music. Fully AI-led or hybrid projects with 1080p or 4K delivery.",
   "intro": {
-    "heading": "A film begins with a story worth telling",
+    "heading": "From screenplay to a finished film",
     "body": [
-      "We work with filmmakers, producers and storytellers to turn a screenplay or early concept into a practical production plan. The first step is understanding the story, its audience, its visual ambition and the resources needed to deliver it.",
-      "Our approach brings together script development, character and environment design, previsualisation, AI-assisted sequences and a considered edit. Some projects suit an AI-led pipeline; others benefit from live action, animation or a hybrid approach. We establish that approach through a treatment and proof of concept.",
-      "Long-form work demands continuity across scenes. We plan recurring characters, locations, visual references, shot language and review milestones before committing to full production. Rights, voice permissions, delivery requirements and the final scope are agreed for each film."
+      "Feature-film production needs more than a set of generated shots. We work with filmmakers, production houses and storytellers to plan the story, audience, visual ambition and practical production scope before full production begins.",
+      "The workflow can be fully AI-led or hybrid. Where the project calls for it, Hinton can integrate client-supplied live-action footage with AI-generated environments, characters or sequences. The production approach is agreed through a treatment and, where useful, a proof of concept.",
+      "The pipeline can cover screenplay development, visual development, previsualisation, production, VFX, picture editing, colour, sound design and music. Character, location, shot and lighting continuity are reviewed across scenes, with 1080p or 4K masters delivered to the agreed brief."
     ]
   },
   "stats": [
     {
-      "value": "Story first",
-      "label": "Human writing and direction"
+      "value": "AI-led / hybrid",
+      "label": "Production approach"
     },
     {
-      "value": "Long form",
-      "label": "Feature-length narratives"
+      "value": "1080p / 4K",
+      "label": "Delivery masters"
     },
     {
-      "value": "Hybrid",
-      "label": "AI, live action and animation"
+      "value": "End to end",
+      "label": "Script to final delivery"
     },
     {
-      "value": "Scene by scene",
-      "label": "Continuity and editorial review"
+      "value": "Human-directed",
+      "label": "Creative and editorial decisions"
     }
   ],
   "media": [
-{ src: allContent("Nishiddham-previz[4mins].mov"), label: "Nishiddham — previsualisation", meta: "Narrative previz · 2026" },
-{ src: allContent("Superstar-previz[3mins].mov"), label: "Superstar — previsualisation", meta: "Narrative previz · 2026" }
-],
+    { src: allContent("Nishiddham-previz[4mins].mov"), label: "Nishiddham — previsualisation", meta: "Narrative previz · 2026" },
+    { src: allContent("Superstar-previz[3mins].mov"), label: "Superstar — previsualisation", meta: "Narrative previz · 2026" }
+  ],
   "pipeline": [
     {
-      "title": "Develop the story",
-      "body": "Share a synopsis, screenplay or treatment. We review the narrative, intended audience and production ambitions."
+      "title": "Story and screenplay",
+      "body": "Start with a synopsis, screenplay or treatment. Agree the narrative, intended audience and creative brief."
     },
     {
-      "title": "Build the visual world",
-      "body": "Define characters, locations and look references, then test a representative scene or sequence."
+      "title": "Visual development and previz",
+      "body": "Develop character and environment references, shot language and representative scenes before full production."
     },
     {
-      "title": "Plan and produce",
-      "body": "Lock the agreed screenplay, shot plan and review milestones. Produce sequences with continuity checks throughout."
+      "title": "Choose the production approach",
+      "body": "Plan a fully AI-led or hybrid workflow, including how client-supplied live-action footage will be used where required."
     },
     {
-      "title": "Edit, sound and finish",
-      "body": "Bring the film together through picture editing, sound design, music, grading and agreed delivery masters."
+      "title": "Produce with continuity reviews",
+      "body": "Build sequences against approved references and review character, location, lighting and shot continuity scene by scene."
+    },
+    {
+      "title": "Edit and finish",
+      "body": "Complete picture editing, VFX, colour grading, sound design and music as scoped for the film."
+    },
+    {
+      "title": "Deliver the masters",
+      "body": "Prepare the approved final film and agreed versions in 1080p or 4K delivery formats."
     }
   ],
   "deliverables": [
     {
       "title": "Treatment and production roadmap",
-      "body": "An agreed creative approach, scope and staged production plan."
+      "body": "An agreed creative approach, scope, production method and staged review plan."
     },
     {
       "title": "Visual development and previz",
-      "body": "Character references, world design and selected scene previsualisation."
+      "body": "Character references, environment design, shot planning and selected scene previsualisation."
     },
     {
-      "title": "Film and delivery masters",
-      "body": "Edited sequences or a complete film, with sound, grade and formats as scoped."
+      "title": "Edited film and VFX",
+      "body": "Produced sequences or a complete film, with picture editing and visual effects as agreed."
+    },
+    {
+      "title": "Colour, sound and delivery masters",
+      "body": "Colour grading, sound design, music and 1080p or 4K masters within the approved scope."
     }
   ],
   "faqs": [
     {
-      "question": "Can you help if I only have an idea?",
-      "answer": "Yes. Start with a synopsis or a short conversation. We can scope story development, a treatment or a proof of concept before a full production commitment."
+      "question": "Can Hinton Studios produce a complete AI feature film?",
+      "answer": "Hinton works with filmmakers and production partners on feature-film projects from screenplay and visual development through production and final delivery. Scope, feasibility, rights and schedule are agreed after reviewing the film."
     },
     {
-      "question": "Do you produce complete feature films?",
-      "answer": "Yes. We discuss complete AI-led and hybrid feature film productions as well as individual sequences and previsualisation. Scope, feasibility, rights and a realistic schedule are agreed after reviewing the script."
+      "question": "Can you combine AI-generated sequences with live-action footage?",
+      "answer": "Yes. A project can use a fully AI-led or hybrid approach, including client-supplied live-action footage. The workflow is planned around the source material, creative requirements and final delivery."
     },
     {
-      "question": "Can AI be combined with a live-action production?",
-      "answer": "Yes. We can plan visual development, environments, animation or selected sequences around live-action material, with the approach tested against your delivery requirements."
+      "question": "What does feature-film production include?",
+      "answer": "Depending on the agreed scope, work can include screenplay development, visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music."
+    },
+    {
+      "question": "Can you deliver a feature film in 4K?",
+      "answer": "Final delivery can be scoped for 1080p or 4K. The required master, versions and technical specifications are agreed during production planning."
     }
   ],
   "related": [
@@ -1085,6 +1122,116 @@ serviceEntries.push({
     "vertical-micro-dramas"
   ]
 });
+
+serviceEntries.push({
+  "slug": "ai-short-films",
+  "navLabel": "AI Short Films",
+  "navBlurb": "Short-form stories, from script and direction to the finished film",
+  "eyebrow": "AI short film production",
+  "headingLines": [
+    "AI Short Films",
+    "from script to final cut"
+  ],
+  "lede": "Hinton Studios develops and produces AI short films for filmmakers and production partners, from script and visual development through production, editing, colour, VFX, sound and music. Projects can be fully AI-led or hybrid, including client-supplied live-action footage, with 1080p or 4K delivery agreed for the brief.",
+  "metaTitle": "AI Short Film Production Company | Hinton Studios",
+  "metaDescription": "AI short film production from script and visual development to edit, colour, VFX, sound and music. Fully AI-led or hybrid workflows, with 1080p/4K delivery.",
+  "intro": {
+    "heading": "Short films, directed by filmmakers and enabled by AI",
+    "body": [
+      "A short film needs a complete visual and emotional arc, even when its runtime is brief. Hinton works with filmmakers and production partners to develop the script, visual language and production plan before moving into the film itself.",
+      "The production can be fully AI-led or hybrid. When a project requires it, client-supplied live-action footage can be combined with AI-generated environments, characters or selected sequences. The approach is chosen around the story and agreed before production.",
+      "Human direction guides performance, camera movement, blocking and continuity. The pipeline can include visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music, with final delivery scoped for 1080p or 4K."
+    ]
+  },
+  "stats": [
+    {
+      "value": "AI-led / hybrid",
+      "label": "Production approach"
+    },
+    {
+      "value": "Script to screen",
+      "label": "End-to-end workflow"
+    },
+    {
+      "value": "1080p / 4K",
+      "label": "Delivery masters"
+    },
+    {
+      "value": "Human-directed",
+      "label": "Creative and editorial control"
+    }
+  ],
+  "media": [],
+  "pipeline": [
+    {
+      "title": "Script and creative brief",
+      "body": "Review the screenplay, synopsis or initial idea, then agree the intended audience, tone and production requirements."
+    },
+    {
+      "title": "Visual development",
+      "body": "Define the film's visual language, characters, environments, references and representative shots."
+    },
+    {
+      "title": "Previsualisation and production plan",
+      "body": "Plan the sequence, camera choices, blocking and continuity, and test the agreed production approach where needed."
+    },
+    {
+      "title": "Film production",
+      "body": "Create the film through a fully AI-led or hybrid workflow, with human direction and continuity reviews throughout."
+    },
+    {
+      "title": "Post-production",
+      "body": "Complete picture editing, VFX, colour grading, sound design and music according to the approved scope."
+    },
+    {
+      "title": "Final delivery",
+      "body": "Prepare the final film and agreed versions in 1080p or 4K, with delivery specifications confirmed during planning."
+    }
+  ],
+  "deliverables": [
+    {
+      "title": "Script treatment and production plan",
+      "body": "An agreed creative direction, workflow, scope and production roadmap."
+    },
+    {
+      "title": "Visual development and previsualisation",
+      "body": "Character and environment references, shot planning and selected scene tests."
+    },
+    {
+      "title": "Edited short film",
+      "body": "A finished short film or agreed sequence, produced through the approved AI-led or hybrid approach."
+    },
+    {
+      "title": "Post-production and masters",
+      "body": "VFX, colour, sound design, music and 1080p or 4K delivery versions as scoped."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can Hinton Studios produce a complete AI short film?",
+      "answer": "Yes. The studio can work from a script or early concept through visual development, production, editing and final delivery. The scope and schedule are agreed after reviewing the brief."
+    },
+    {
+      "question": "Can a short film combine AI-generated scenes with live-action footage?",
+      "answer": "Yes. A film can use a fully AI-led or hybrid workflow, including client-supplied live-action footage. The production plan defines how the different elements will work together."
+    },
+    {
+      "question": "What does short-film production include?",
+      "answer": "Depending on the brief, the workflow can include script development, visual development, previsualisation, production, VFX, picture editing, colour grading, sound design and music."
+    },
+    {
+      "question": "Can you deliver a short film in 4K?",
+      "answer": "Final delivery can be scoped for 1080p or 4K. The master format, versions and technical specifications are agreed during production planning."
+    }
+  ],
+  "related": [
+    "ai-feature-films",
+    "ai-storyboards-and-moodboards",
+    "ai-vfx-cgi",
+    "ai-animation"
+  ]
+});
+
 
 // Keep animation examples and production detail when consolidating the old hub.
 const animation = serviceEntries.find(service => service.slug === "ai-animation");
