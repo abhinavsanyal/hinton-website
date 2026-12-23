@@ -56,7 +56,7 @@ export const articles: Article[] = [
     "title": "AI, CGI or live action: choosing a product film approach",
     "category": "AI & technology",
     "service": "ai-product-films",
-    "description": "A cinematic environment can be expressive; a product demonstration must be accurate.",
+    "description": "Compare AI, CGI and live action for product films. Learn where each approach fits, which assets it needs and how to protect product accuracy.",
     "sections": [
       {
         "heading": "Separate atmosphere from accuracy",
@@ -122,18 +122,18 @@ export const articles: Article[] = [
     "slug": "vertical-micro-drama-planning",
     "cover": "/assets/blog/vertical-micro-drama-planning.webp",
     "coverAlt": "Vertical story frames connected by an episodic narrative thread.",
-    "title": "Planning a vertical micro-drama series",
+    "title": "Planning a vertical microdrama series for mobile platforms",
     "category": "Filmmaking & advertising",
     "service": "vertical-micro-dramas",
-    "description": "A series needs a premise that can sustain more than one twist.",
+    "description": "Learn how to plan a vertical microdrama series for mobile viewing, with a repeatable story engine, strong episode hooks, character continuity and a pilot-first workflow.",
     "sections": [
       {
         "heading": "Create a repeatable story engine",
-        "body": "A series needs a premise that can sustain more than one twist. Define the central relationship, recurring conflict and what changes from episode to episode. A short story bible keeps character motivations and visual rules aligned as the episode count grows."
+        "body": "A vertical microdrama is a mobile-first episodic series designed for portrait viewing. Each episode advances a continuing story and gives viewers a reason to watch the next chapter. Define the central relationship, recurring conflict and what changes from episode to episode. A short story bible keeps character motivations and visual rules aligned as the episode count grows."
       },
       {
-        "heading": "Frame for the phone",
-        "body": "Vertical composition gives faces and close interactions particular importance. Plan readable staging, captions and space for platform interface elements. Each episode needs a clear opening situation and an ending that invites the next chapter without making the current one feel empty."
+        "heading": "Frame for vertical mobile viewing",
+        "body": "A 9:16 composition gives faces and close interactions particular importance. Plan readable staging, captions and space for platform interface elements. Each episode needs a clear opening situation and an ending that invites the next chapter without making the current one feel empty. Confirm language versions, platform specifications and delivery expectations in the brief."
       },
       {
         "heading": "Pilot before expanding",
