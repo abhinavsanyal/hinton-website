@@ -55,10 +55,10 @@ export function ShortFilmChallengeView() {
 
   return (
     <>
-      <SiteHeader nav={homeContent.nav} logo={homeContent.logo} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-btn focus:bg-white focus:px-4 focus:py-3 focus:text-black">
         Skip to content
       </a>
+      <SiteHeader nav={homeContent.nav} logo={homeContent.logo} />
       <main id="main" className="overflow-hidden bg-black text-white">
         <script
           type="application/ld+json"
