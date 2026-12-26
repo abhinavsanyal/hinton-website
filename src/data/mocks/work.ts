@@ -116,7 +116,7 @@ const allWorkVideos: WorkVideo[] = [
   {
     id: "video-7",
     slug: "zepto-raksha-bandhan",
-    title: "Zepto — Raksha Bandhan 2026",
+    title: "Zepto — Raksha Bandhan",
     description: "A festive advertising film exploring the sibling bond through a Raksha Bandhan story and a brand-led occasion.",
     videoUrl: `${MEDIA_BASE}/all-content/${encodeURIComponent("Zepto-Raksha-Bandhan-2026.mov")}`,
     posterUrl: "/assets/posters/zepto-2026.jpg",
