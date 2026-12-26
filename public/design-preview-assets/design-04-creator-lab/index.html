@@ -20,6 +20,27 @@ a:hover{color:#FF2D55!important}
 :focus-visible{outline:2px solid #E11D48!important;outline-offset:3px}
 @media(max-width:700px){.header nav{display:none}}
 </style>
+<style id="hinton-shared-header-adjustment">.header > .logo, .header > .pill{display:none!important}</style>
+<style id="hinton-shared-site-chrome">
+body > footer { display: none !important; }
+</style>
+<script id="hinton-iframe-resize">
+(() => {
+  const sendHeight = () => {
+    const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    parent.postMessage({ type: "hinton-design-preview:resize", height }, "*");
+  };
+  window.addEventListener("load", sendHeight);
+  window.addEventListener("resize", sendHeight);
+  window.addEventListener("message", (event) => {
+    if (event.data?.type === "hinton-design-preview:measure") sendHeight();
+  });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(sendHeight).observe(document.documentElement);
+  }
+  requestAnimationFrame(sendHeight);
+})();
+</script>
 </head><body><header class="header wrap"><a class="logo" href="#top">HINTON<i>✳</i>STUDIOS</a><nav><a href="#mission">The mission</a><a href="#craft">The craft</a><a href="#prizes">Recognition</a><a href="#faq">FAQ</a></nav><a class="pill" href="#register">Join the lab ↗</a></header><main id="top"><section class="hero wrap"><div><div class="mono kicker"><span class="dot"></span> CREATOR LAB / OPEN CALL / S01</div><h1>Ideas don't<br>stay <span>inside</span><br>the frame.</h1><p class="intro">A launchpad for filmmakers who experiment, take creative risks and make technology serve the story. Bring your vision. Show us how you made it.</p><div class="hero-actions"><a class="btn" href="#register">Get your creator pass ↗</a><a class="ghost" href="#mission">Explore the experience ↓</a></div><p class="mono" style="margin-top:28px">₹1,00,000 Season 1 prize pool · Hinton Studios</p></div><div class="visual"><div class="orbit"></div><div class="core"><span>H</span></div><div class="float f1">AI × HUMAN IMAGINATION</div><div class="float f2">STORY IS THE SIGNAL</div><div class="float f3">MAKE / TEST / CREATE</div></div></section><div class="stats wrap"><div class="stat"><span class="mono">THE PLATFORM</span><strong>Hinton Studios</strong></div><div class="stat"><span class="mono">THE FORMAT</span><strong>Short films</strong></div><div class="stat"><span class="mono">THE APPROACH</span><strong>Human-led AI craft</strong></div><div class="stat"><span class="mono">THE COMMUNITY</span><strong>18+ creators*</strong></div></div>
 <section class="section" id="mission"><div class="wrap"><div class="heading"><div><div class="mono" style="color:var(--cyan)">01 / YOUR CREATIVE RUN</div><h2>Four moves.<br>Make them count.</h2></div><p>Think of this as a creative lab—not another upload form. The work is the hero. Your process is part of the story.</p></div><div class="steps"><article class="step" data-n="01"><span class="mono">01 / CONCEPT</span><h3>Find the spark.</h3><p>Start with a feeling, a question or a world only you can imagine.</p></article><article class="step" data-n="02"><span class="mono">02 / CREATE</span><h3>Make it real.</h3><p>Use your creative toolkit—including AI—to bring the idea to life.</p></article><article class="step" data-n="03"><span class="mono">03 / REVEAL</span><h3>Show your process.</h3><p>Share the decisions, tools and human direction behind the final cut.</p></article><article class="step" data-n="04"><span class="mono">04 / CONNECT</span><h3>Meet your next audience.</h3><p>Put your work in front of a creative community that values craft.</p></article></div></div></section>
 <section class="section"><div class="wrap manifesto"><div class="manifesto-card"><span class="mono">CREATOR LAB / PRINCIPLE 001</span><strong>Technology is the tool.<br><span>Story is the reason.</span></strong><span class="mono">HINTON STUDIOS · MAKE SOMETHING THAT MATTERS</span></div><div class="manifesto-copy"><div class="mono" style="color:var(--pink)">02 / WHAT WE VALUE</div><h2>Not louder.<br>More original.</h2><p>We believe great films come from clear intent and thoughtful execution. The challenge celebrates the craft behind the image: why a scene exists, how a moment feels and what makes a filmmaker's voice distinct.</p><a class="btn" href="#register">Bring your point of view ↗</a></div></div></section>
