@@ -68,7 +68,7 @@ export function ShortFilmChallengeView() {
         <ChallengeStory />
         <ChallengePrizes />
         <ChallengeJudging />
-        <ChallengeTimeline />
+        <ChallengeTimeline phase={phase} />
         <ChallengeRequirements />
         <ChallengeFAQ />
         <ChallengeClosing />
