@@ -138,7 +138,7 @@ const PHASE_DATES = {
   launch: new Date("2026-12-05T00:00:00+05:30").getTime(),
   close: new Date("2026-12-25T23:59:59+05:30").getTime(),
   judgingEnd: new Date("2026-12-31T23:59:59+05:30").getTime(),
-  revealEnd: new Date("2027-01-03T23:59:59+05:30").getTime(),
+  revealEnd: new Date("2027-01-04T23:59:59+05:30").getTime(),
 };
 
 export function getShortFilmChallengePhase(now: Date = new Date()): ShortFilmChallengePhase {
