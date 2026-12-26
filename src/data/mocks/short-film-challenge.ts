@@ -63,7 +63,7 @@ export const shortFilmChallengeContent = {
     {
       number: "02",
       title: "Put your work forward.",
-      description: "Entries were submitted with a viewing link, synopsis, credits, AI-tool disclosure and a short workflow note.",
+      description: "Submit with a viewing link, synopsis, credits, AI-tool disclosure and a short workflow note.",
     },
     {
       number: "03",
