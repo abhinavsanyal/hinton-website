@@ -196,6 +196,27 @@ input,select,textarea{font-family:var(--hinton-font)!important;border-radius:10p
 :focus-visible{outline:2px solid #E11D48!important;outline-offset:3px}
 @media(max-width:700px){header nav{display:none!important}}
 </style>
+<style id="hinton-shared-header-adjustment">header > div > a[href="#act-1"], header > div > a[href="#act-7"]{display:none!important}</style>
+<style id="hinton-shared-site-chrome">
+body > footer { display: none !important; }
+</style>
+<script id="hinton-iframe-resize">
+(() => {
+  const sendHeight = () => {
+    const height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    parent.postMessage({ type: "hinton-design-preview:resize", height }, "*");
+  };
+  window.addEventListener("load", sendHeight);
+  window.addEventListener("resize", sendHeight);
+  window.addEventListener("message", (event) => {
+    if (event.data?.type === "hinton-design-preview:measure") sendHeight();
+  });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(sendHeight).observe(document.documentElement);
+  }
+  requestAnimationFrame(sendHeight);
+})();
+</script>
 </head>
 <body class="bg-cinema-bg text-cinema-ink font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
