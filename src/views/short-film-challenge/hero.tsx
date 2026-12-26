@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { shortFilmChallengeContent, type ShortFilmChallengePhase } from "@/data/mocks/short-film-challenge";
-import { homeContent } from "@/data/mocks/home";
 import { socialLinks } from "@/data/social-links";
-import { SiteHeader } from "@/views/home/site-header";
 
 export interface ShortFilmChallengeHeroProps {
   phase: ShortFilmChallengePhase;
@@ -18,10 +16,6 @@ export function ShortFilmChallengeHero({ phase }: ShortFilmChallengeHeroProps) {
 
   return (
     <>
-      <SiteHeader nav={homeContent.nav} logo={homeContent.logo} />
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-btn focus:bg-white focus:px-4 focus:py-3 focus:text-black">
-        Skip to content
-      </a>
       <section aria-labelledby="challenge-title" className="relative isolate border-b border-white/10 px-6 pb-20 pt-36 sm:px-10 sm:pb-28 sm:pt-44">
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-12 -z-10 size-96 rounded-full bg-accent/15 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
