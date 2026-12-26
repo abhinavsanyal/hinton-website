@@ -1,0 +1,899 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hinton Short Film Challenge — Comic Story Funnel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-teal': '#0D9488',
+        'accent-coral': '#F43F5E',
+        'riso-yellow': '#FBBF24',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#008378',
+        'light-on-primary-container': '#F4FFFC',
+        'light-secondary': '#B90538',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DC2C4F',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1E293B',
+        'light-surface': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#EBE5DA',
+        'light-surface-container-high': '#E2DACB',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-variant': '#3D4947',
+        'light-outline': '#1E293B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#FAF8F5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Reddit Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .zine-shadow { box-shadow: 4px 4px 0px #1E293B; }
+    .zine-shadow:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1E293B; }
+    .zine-shadow:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #1E293B; }
+    .zine-panel { box-shadow: 6px 6px 0px #1E293B; }
+    .zine-panel-sm { box-shadow: 4px 4px 0px #1E293B; }
+    .halftone-bg {
+      background-image: radial-gradient(#1E293B 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .speech-tail::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 24px;
+      width: 16px;
+      height: 16px;
+      background: #FBBF24;
+      border-right: 2px solid #1E293B;
+      border-bottom: 2px solid #1E293B;
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Comic Issue Progress Header -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b-2 border-light-outline">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <a href="#chapter-01" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-light-secondary text-light-on-secondary border-2 border-light-outline font-headline text-title-lg">H</span>
+        <div class="flex flex-col">
+          <span class="font-headline text-label-lg uppercase tracking-tight leading-none" data-design-text-token="label-lg">Hinton Studios</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Issue #01 · Challenge</span>
+        </div>
+      </a>
+
+      <!-- Guided 7-Chapter Progress Rail -->
+      <nav aria-label="Story chapters" class="hidden lg:flex items-center gap-gutter-xs">
+        <a href="#chapter-01" data-chapter-nav="1" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-primary text-light-on-primary font-label text-label-sm uppercase transition-colors duration-state-change">01 Hook</a>
+        <a href="#chapter-02" data-chapter-nav="2" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container transition-colors duration-state-change">02 Story</a>
+        <a href="#chapter-03" data-chapter-nav="3" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container transition-colors duration-state-change">03 Discovery</a>
+        <a href="#chapter-04" data-chapter-nav="4" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container transition-colors duration-state-change">04 Proof</a>
+        <a href="#chapter-05" data-chapter-nav="5" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container transition-colors duration-state-change">05 Challenge</a>
+        <a href="#chapter-06" data-chapter-nav="6" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm uppercase hover:bg-light-surface-container transition-colors duration-state-change">06 Reveal</a>
+        <a href="#chapter-07" data-chapter-nav="7" class="chapter-pill px-gutter-sm py-gutter-xs border-2 border-light-outline bg-riso-yellow text-light-on-surface font-label text-label-sm uppercase hover:bg-light-secondary hover:text-light-on-secondary transition-colors duration-state-change">07 Pass</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: button-secondary -->
+        <a href="#chapter-07" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-sm bg-light-secondary text-light-on-secondary border-2 border-light-outline rounded-none font-label text-label-sm uppercase tracking-wider zine-shadow transition-transform duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="label-sm">Get Pass</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-section">
+
+    <!-- CHAPTER 01: THE HOOK -->
+    <section id="chapter-01" data-chapter="1" class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline rounded-none font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">CHAPTER 01 / 07 · THE HOOK</span>
+          </span>
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-light-outline rounded-full font-label text-label-sm uppercase tracking-wider">
+            <span data-design-text-token="label-sm">Season 1 · Jury Window Dec 26–31</span>
+          </span>
+        </div>
+        <!-- COMPONENT: badge-highlight -->
+        <span data-component-id="badge-highlight" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-riso-yellow text-light-on-surface border-2 border-light-outline rounded-full font-label text-label-sm uppercase tracking-wider">
+          <span data-design-text-token="label-sm">₹1,00,000 Prize Pool</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+          <div class="relative inline-block bg-riso-yellow border-2 border-light-outline px-gutter-md py-gutter-sm speech-tail">
+            <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">DISCOVER. CREATE. COMPETE. GET DISCOVERED.</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            One film. <span class="text-light-secondary">One feeling.</span> A chance to be discovered.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            An India-wide challenge for original short films made with AI or shaped with AI in the creative process. Bring a point of view. Make every frame count.
+          </p>
+
+          <div class="bg-light-surface-container-low border-2 border-light-outline p-gutter-md w-full max-w-xl">
+            <p class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">LIVE UPDATE · 26–31 DEC 2026</p>
+            <p class="font-body text-body-md text-light-on-surface mt-gutter-xs" data-design-text-token="body-md">
+              Season 1 jury &amp; verification is underway; prize reveals begin 1 January 2027. Register below for Season 2 brief drops &amp; Creator Network invites.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#chapter-02" data-next-chapter="2" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline rounded-none font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg">Start Story · Chapter 02</span>
+            </a>
+            <!-- COMPONENT: button-tertiary -->
+            <a href="#chapter-05" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline rounded-none font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Explore Prizes</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="border-2 border-light-outline bg-light-surface-container p-gutter-sm zine-panel-sm">
+            <div class="relative border-2 border-light-outline overflow-hidden aspect-video bg-light-surface-container-low">
+              <img src="images/image_1.png" alt="Risograph comic illustration of an Indian indie filmmaker holding a clapperboard" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-sm uppercase text-light-secondary" data-design-text-token="label-sm">Hinton Studios · Bengaluru</p>
+                <p class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Human direction. AI execution.</p>
+              </div>
+              <a href="https://youtu.be/Vm56S7-wYHQ" target="_blank" rel="noopener" aria-label="Watch the Hinton Studios showreel" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-12 h-12 shrink-0 bg-light-primary text-light-on-primary border-2 border-light-outline rounded-none zine-shadow transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined">play_arrow</span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 4 Comic Highlight Stamps -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md mt-gutter-xl pt-gutter-lg border-t-2 border-light-outline">
+        <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-md">
+          <span class="font-title text-title-lg text-light-on-surface block" data-design-text-token="title-lg">Pan India</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Open to creators across India</span>
+        </div>
+        <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-md">
+          <span class="font-title text-title-lg text-light-primary block" data-design-text-token="title-lg">Free Entry</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Zero entry fee to compete</span>
+        </div>
+        <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-md">
+          <span class="font-title text-title-lg text-light-on-surface block" data-design-text-token="title-lg">18+ Creators</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Open to adult filmmakers</span>
+        </div>
+        <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-md">
+          <span class="font-title text-title-lg text-light-secondary block" data-design-text-token="title-lg">Solo or Team</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Make it solo or as a crew</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: THE STORY -->
+    <section id="chapter-02" data-chapter="2" class="border-2 border-light-outline bg-light-surface-container-low p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline font-label text-label-sm">CHAPTER 02 / 07 · THE STORY</span>
+        <span class="font-label text-label-sm uppercase text-light-secondary">THE WORK COMES FIRST</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5">
+          <div class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-sm zine-panel-sm">
+            <img src="images/image_2.png" alt="Comic panel of a filmmaker projecting cinema through social media noise" class="w-full aspect-[4/3] object-cover border-2 border-light-outline">
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            Not a popularity contest. A chance to be seen for your craft.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            The challenge puts original filmmaking in front of people who actually make films. Our jury scores the work itself — never the size of a creator&#39;s follower count.
+          </p>
+          <blockquote class="border-l-4 border-light-secondary bg-light-surface-container-lowest border-y-2 border-r-2 border-light-outline p-gutter-lg w-full">
+            <p class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+              &#34;A strong film can open a door. The process behind it can show who should walk through.&#34;
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm" data-design-text-token="body-md">
+              Film scoring decides the prize winners. A separate look at role, workflow, and reliability helps Hinton identify creators for future paid production briefs.
+            </p>
+          </blockquote>
+          <a href="#chapter-03" data-next-chapter="3" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-lg">Turn Page · Chapter 03</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: THE DISCOVERY -->
+    <section id="chapter-03" data-chapter="3" class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline font-label text-label-sm">CHAPTER 03 / 07 · THE DISCOVERY</span>
+        <span class="font-label text-label-sm uppercase text-light-primary">FROM FILM TO OPPORTUNITY</span>
+      </div>
+
+      <div class="max-w-3xl mb-gutter-xl">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Four panels. One bigger opportunity.
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-sm" data-design-text-token="body-lg">
+          The challenge is the opening scene of a discovery process: your film reveals your creative instinct, and your process reveals the filmmaker behind it.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm border-b-2 border-light-outline pb-gutter-sm">
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">01 · Make us feel.</h3>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-riso-yellow text-light-on-surface border border-light-outline" data-design-text-token="label-sm">SCENE 01</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Create an original short film with AI-generated or AI-assisted filmmaking. The story and creative decisions should be yours.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm border-b-2 border-light-outline pb-gutter-sm">
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">02 · Submit your cut.</h3>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline" data-design-text-token="label-sm">SCENE 02</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Submit with a viewing link, synopsis, credits, AI-tool disclosure, and a short workflow note.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm border-b-2 border-light-outline pb-gutter-sm">
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">03 · Show the craft.</h3>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline" data-design-text-token="label-sm">SCENE 03</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Shortlisted creators share a brief process walkthrough or supporting evidence. Craft matters as much as the final frame.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-primary text-light-on-primary border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm border-b-2 border-light-on-primary pb-gutter-sm">
+            <h3 class="font-title text-title-lg text-light-on-primary" data-design-text-token="title-lg">04 · Get discovered.</h3>
+            <span class="font-label text-label-sm px-gutter-sm py-gutter-xs bg-riso-yellow text-light-on-surface border border-light-outline" data-design-text-token="label-sm">SCENE 04</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">
+            Prize winners, Craft Award recipients, and standout creators are considered for paid briefs and Hinton&#39;s Creator Network.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-gutter-xl flex justify-end">
+        <a href="#chapter-04" data-next-chapter="4" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <span data-design-text-token="label-lg">See Craft &amp; Jury Proof · Chapter 04</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: THE PROOF (CRAFT AWARDS + JURY RUBRIC) -->
+    <section id="chapter-04" data-chapter="4" class="border-2 border-light-outline bg-light-surface-container-low p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline font-label text-label-sm">CHAPTER 04 / 07 · THE PROOF</span>
+        <span class="font-label text-label-sm uppercase text-light-secondary">CRAFT AWARDS &amp; JURY EVALUATION</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Craft Awards -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Great craft deserves its own spotlight.
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm" data-design-text-token="body-md">
+              Each Craft Award recipient receives an invitation to a Hinton paid brief sprint.
+            </p>
+          </div>
+
+          <div class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-sm">
+            <img src="images/image_3.png" alt="Comic collage of editing, sound design, AI craft, and visual direction tools" class="w-full aspect-[4/3] object-cover border-2 border-light-outline">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header>
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Craft Award 01</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Best Editing</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choices that give a story pace, shape, and clarity.</p>
+              <footer class="pt-gutter-xs border-t border-light-outline">
+                <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">+ Paid Brief Sprint</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header>
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Craft Award 02</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Best Sound Design</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sound that deepens the world and makes moments land.</p>
+              <footer class="pt-gutter-xs border-t border-light-outline">
+                <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">+ Paid Brief Sprint</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header>
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Craft Award 03</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Best AI Craft</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Thoughtful, skilful use of AI in service of the film.</p>
+              <footer class="pt-gutter-xs border-t border-light-outline">
+                <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">+ Paid Brief Sprint</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header>
+                <span class="font-label text-label-sm text-light-secondary uppercase" data-design-text-token="label-sm">Craft Award 04</span>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Best Visuals</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Distinctive visual direction, composition, and execution.</p>
+              <footer class="pt-gutter-xs border-t border-light-outline">
+                <span class="font-label text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">+ Paid Brief Sprint</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Jury Evaluation -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-lg zine-panel-sm">
+            <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">HOW THE WORK IS EVALUATED</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs" data-design-text-token="headline-md">First the film. Then the filmmaker.</h3>
+
+            <div class="flex gap-gutter-sm mt-gutter-md mb-gutter-md">
+              <button type="button" id="tabFilmScore" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Film Score</button>
+              <button type="button" id="tabTalentEval" class="px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Talent Evaluation</button>
+            </div>
+
+            <div id="panelFilmScore" class="bg-light-surface-container-low border-2 border-light-outline p-gutter-md">
+              <p class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Decides the cash prizes.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                The jury evaluates storytelling and filmmaking in the submitted film. Likes and public view counts never decide the winners.
+              </p>
+            </div>
+
+            <div id="panelTalentEval" hidden class="bg-light-surface-container-low border-2 border-light-outline p-gutter-md">
+              <p class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Informs future invitations.</p>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                For shortlisted creators, Hinton separately reviews process evidence, contribution, craft depth, and communication for paid briefs.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-lg">
+              <div class="border-2 border-light-outline p-gutter-md bg-light-surface">
+                <span class="font-label text-label-sm text-light-secondary">01</span>
+                <h4 class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Story &amp; feeling</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Clear point of view, originality, and emotional resonance.</p>
+              </div>
+              <div class="border-2 border-light-outline p-gutter-md bg-light-surface">
+                <span class="font-label text-label-sm text-light-secondary">02</span>
+                <h4 class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Direction</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Performances, pacing, and choices that hold immersion.</p>
+              </div>
+              <div class="border-2 border-light-outline p-gutter-md bg-light-surface">
+                <span class="font-label text-label-sm text-light-secondary">03</span>
+                <h4 class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Visual &amp; AI craft</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Intentional composition, lighting, and continuity.</p>
+              </div>
+              <div class="border-2 border-light-outline p-gutter-md bg-light-surface">
+                <span class="font-label text-label-sm text-light-secondary">04</span>
+                <h4 class="font-title text-title-lg text-light-on-surface mt-gutter-xs">Editing &amp; sound</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Rhythm, transitions, dialogue, and unified soundscape.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <a href="#chapter-05" data-next-chapter="5" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg">Enter The Challenge · Chapter 05</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: THE CHALLENGE (PRIZES, TIMELINE, RULES) -->
+    <section id="chapter-05" data-chapter="5" class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline font-label text-label-sm">CHAPTER 05 / 07 · THE CHALLENGE</span>
+        <span class="font-label text-label-sm uppercase text-light-secondary">₹1,00,000 PRIZE POOL &amp; CALENDAR</span>
+      </div>
+
+      <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+        ₹1,00,000. Three winning films.
+      </h2>
+      <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs mb-gutter-xl max-w-prose" data-design-text-token="body-lg">
+        Recognition for stories that stay with the jury — plus a direct spotlight from a working filmmaking studio.
+      </p>
+
+      <!-- Prize Podium -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg mb-gutter-xl">
+        <article class="bg-light-secondary text-light-on-secondary border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">1st Prize</span>
+            <span class="px-gutter-sm py-gutter-xs bg-riso-yellow text-light-on-surface border border-light-outline font-label text-label-sm">CHAMPION</span>
+          </div>
+          <div class="font-headline text-headline-lg-mobile md:text-headline-lg tabular-nums" data-design-text-token="headline-lg">₹50,000</div>
+          <p class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Reveal · 1 January 2027</p>
+        </article>
+
+        <article class="bg-light-surface-container-low text-light-on-surface border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col justify-between gap-gutter-lg">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">2nd Prize</span>
+          <div class="font-headline text-headline-lg-mobile md:text-headline-lg tabular-nums" data-design-text-token="headline-lg">₹30,000</div>
+          <p class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Reveal · 2 January 2027</p>
+        </article>
+
+        <article class="bg-light-surface-container-low text-light-on-surface border-2 border-light-outline p-gutter-lg zine-panel-sm flex flex-col justify-between gap-gutter-lg">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">3rd Prize</span>
+          <div class="font-headline text-headline-lg-mobile md:text-headline-lg tabular-nums" data-design-text-token="headline-lg">₹20,000</div>
+          <p class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Reveal · 3 January 2027</p>
+        </article>
+      </div>
+
+      <!-- Interactive Toggle: Timeline vs Entry Brief -->
+      <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-md border-b-2 border-light-outline">
+          <div class="flex gap-gutter-sm">
+            <button type="button" id="tabTimeline" class="px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Season 1 Calendar</button>
+            <button type="button" id="tabRules" class="px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Entry Brief &amp; Rules</button>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Cash prizes subject to ID &amp; rights verification</span>
+        </div>
+
+        <div id="panelTimeline" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex gap-gutter-md">
+            <span class="font-label text-label-lg text-light-secondary">01</span>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">5 DEC 2026</p>
+              <h3 class="font-title text-title-lg text-light-on-surface">Public launch</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Season 1 opens to creators across India.</p>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex gap-gutter-md">
+            <span class="font-label text-label-lg text-light-secondary">02</span>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">25 DEC 2026</p>
+              <h3 class="font-title text-title-lg text-light-on-surface">Submissions close</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Entry window closes at 11:59 PM IST.</p>
+            </div>
+          </div>
+          <div class="bg-riso-yellow border-2 border-light-outline p-gutter-md flex gap-gutter-md">
+            <span class="font-label text-label-lg text-light-on-surface">03</span>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface">26–31 DEC 2026 · ACTIVE NOW</p>
+              <h3 class="font-title text-title-lg text-light-on-surface">Jury &amp; verification</h3>
+              <p class="font-body text-body-md text-light-on-surface">Eligibility checks, film reviews, process verification.</p>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex gap-gutter-md">
+            <span class="font-label text-label-lg text-light-secondary">04–07</span>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">1–4 JAN 2027</p>
+              <h3 class="font-title text-title-lg text-light-on-surface">Prize &amp; Craft Award reveals</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">1st–3rd Prizes (Jan 1–3) + Craft Awards &amp; Creator Network opt-in (Jan 4).</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="panelRules" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Open across India; completely free to enter.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Entrants must be 18 or older; solo or teams welcome.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Original AI-generated or AI-assisted, human-led storytelling.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Any language welcome; non-English requires English subtitles.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Up to two films per person or team; creators retain ownership.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary">check_circle</span>
+            <p class="font-body text-body-md text-light-on-surface">Disclose AI tools, third-party assets, music, and licences.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-gutter-xl flex justify-end">
+        <a href="#chapter-06" data-next-chapter="6" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <span data-design-text-token="label-lg">Unlock The Reveal · Chapter 06</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06: THE REVEAL (VALUE PROP + FAQ) -->
+    <section id="chapter-06" data-chapter="6" class="border-2 border-light-outline bg-light-surface-container-low p-gutter-lg md:p-gutter-xl zine-panel">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline font-label text-label-sm">CHAPTER 06 / 07 · THE REVEAL</span>
+        <span class="font-label text-label-sm uppercase text-light-primary">CREATOR QUESTIONS ANSWERED</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            The season may end. The next story is yours to make.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+            Everything you need to know about ownership, AI disclosure, and how Hinton&#39;s Creator Network works.
+          </p>
+          <a href="#chapter-07" data-next-chapter="7" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-secondary text-light-on-secondary border-2 border-light-outline font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change self-start">
+            <span class="material-symbols-outlined" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-lg">Final Chapter · Claim Creator Pass</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md" open>
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Who could enter Season 1?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">The challenge was open across India to creators aged 18 or older, entering individually or as a team.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md">
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Did a film have to be made entirely with AI?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">No. AI-generated and AI-assisted films were both eligible. The brief emphasised original, human-led storytelling and asked creators to disclose the tools and third-party assets they used.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md">
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Could creators submit in a language other than English?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">Yes. Films could be in any language. Non-English entries required English subtitles.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md">
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Did social-media views decide the winners?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">No. Likes and views did not determine the cash-prize winners. The films were evaluated by the jury against the challenge criteria.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md">
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Did winning guarantee a job at Hinton?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">No. Participation and prizes did not guarantee employment. Selected creators could be invited to paid briefs or considered for Hinton&#39;s Creator Network through a separate process.</p>
+          </details>
+          <details class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-md">
+            <summary class="font-title text-title-lg text-light-on-surface cursor-pointer">Who owns the submitted film?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">Creators retain ownership. Hinton&#39;s showcase permission and any separate commercial use are governed by the official rules and written agreements.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07: THE REGISTRATION (CREATOR PASS FUNNEL FINALE) -->
+    <section id="chapter-07" data-chapter="7" class="border-2 border-light-outline bg-light-surface-container-lowest p-gutter-lg md:p-gutter-xl zine-panel halftone-bg">
+      <div class="bg-light-surface-container-lowest border-2 border-light-outline p-gutter-lg md:p-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-lg border-b-2 border-light-outline">
+          <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary border border-light-outline font-label text-label-sm">CHAPTER 07 / 07 · THE REGISTRATION</span>
+          <span class="font-label text-label-sm uppercase text-light-primary">CREATOR NETWORK &amp; SEASON 2 PASS</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Finale Illustration + Live Creator Pass Preview -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Claim your Hinton Creator Pass.
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-lg">
+                Get first access to Season 2 challenge briefs, Craft Award spotlights, and paid studio sprint invitations.
+              </p>
+            </div>
+
+            <div class="border-2 border-light-outline bg-light-surface-container-low p-gutter-sm">
+              <img src="images/image_4.png" alt="Comic illustration of a filmmaker stepping into a studio spotlight with a creator pass" class="w-full aspect-video object-cover border-2 border-light-outline">
+            </div>
+
+            <!-- Live Interactive Creator Pass Ticket -->
+            <div class="border-2 border-light-outline bg-riso-yellow p-gutter-lg zine-panel-sm">
+              <div class="flex items-center justify-between border-b-2 border-light-outline pb-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">HINTON STUDIOS · CREATOR PASS</span>
+                <span class="px-gutter-xs py-gutter-xs bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm tabular-nums">#HS-2027-01</span>
+              </div>
+              <div class="mt-gutter-md flex flex-col gap-gutter-xs">
+                <p class="font-headline text-headline-md text-light-on-surface" id="passNamePreview">Your Name Here</p>
+                <p class="font-label text-label-sm uppercase text-light-on-surface" id="passRolePreview">DIRECTOR · SEASON 2 EARLY ACCESS</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Frictionless Registration Form -->
+          <div class="lg:col-span-6">
+            <form id="creatorPassForm" class="bg-light-surface-container-low border-2 border-light-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Creator or Studio Name</span>
+                <input id="inputCreatorName" type="text" required placeholder="e.g., Aarav Mehta / FrameZero" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline rounded-none font-body text-body-md focus:border-light-primary focus:ring-0">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Email Address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="inputCreatorEmail" type="email" required placeholder="director@studio.in" inputmode="email" class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline rounded-none font-body text-body-md focus:border-light-primary focus:ring-0">
+                </div>
+              </label>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Primary Craft</span>
+                <div class="grid grid-cols-2 gap-gutter-sm" id="craftSelector">
+                  <button type="button" data-craft="Director" class="craft-btn px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Director</button>
+                  <button type="button" data-craft="Editor" class="craft-btn px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Editor</button>
+                  <button type="button" data-craft="Sound Designer" class="craft-btn px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">Sound Designer</button>
+                  <button type="button" data-craft="AI Visualist" class="craft-btn px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer">AI Visualist</button>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Showreel or Film Link (Optional)</span>
+                <input type="url" placeholder="https://vimeo.com/your-reel" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline rounded-none font-body text-body-md focus:border-light-primary focus:ring-0">
+              </label>
+
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md bg-light-primary text-light-on-primary border-2 border-light-outline rounded-none font-label text-label-lg uppercase tracking-wider zine-shadow transition-transform duration-state-change ease-state-change cursor-pointer mt-gutter-sm">
+                <span data-design-text-token="label-lg">Issue Creator Pass</span>
+              </button>
+
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Winning or participating does not guarantee employment. Craft Award recipients receive a paid-sprint invitation; other creators may be considered via opt-in selection.
+              </p>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="passConfirmed" hidden class="bg-light-primary text-light-on-primary border-2 border-light-outline p-gutter-xl zine-panel-sm flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-riso-yellow text-light-on-surface border border-light-outline font-label text-label-sm self-start">PASS ISSUED · #HS-2027-01</span>
+              <h3 class="font-headline text-headline-md text-light-on-primary">You&#39;re in the Hinton Creator Network.</h3>
+              <p class="font-body text-body-md text-light-on-primary" id="passConfirmText">
+                Your Creator Pass is active. Watch your inbox for Season 2 brief drops and the 1 January 2027 Season 1 winner reveals.
+              </p>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
+                <a href="https://www.instagram.com/hinton.studios/" target="_blank" rel="noopener" class="px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase">Follow on Instagram</a>
+                <a href="https://wa.me/919330226381" target="_blank" rel="noopener" class="px-gutter-md py-gutter-sm bg-light-secondary text-light-on-secondary border-2 border-light-outline font-label text-label-sm uppercase">Join WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Preserved Hinton Studios Footer -->
+  <footer class="border-t-2 border-light-outline bg-light-surface-container-low py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+      <div>
+        <p class="font-headline text-title-lg text-light-on-surface">Hinton Studios</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Human-directed AI filmmaking and video production for brands worldwide.</p>
+        <p class="font-label text-label-sm text-light-on-surface-variant mt-gutter-md">Bengaluru, India · USA, UAE, UK &amp; Singapore</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <p class="font-label text-label-sm uppercase text-light-secondary mb-gutter-xs">Contact Us</p>
+        <a href="mailto:abhinava@hintonstudios.com" class="font-body text-body-md hover:underline">abhinava@hintonstudios.com</a>
+        <a href="mailto:avkash@hintonstudios.com" class="font-body text-body-md hover:underline">avkash@hintonstudios.com</a>
+        <a href="mailto:souvik@hintonstudios.com" class="font-body text-body-md hover:underline">souvik@hintonstudios.com</a>
+        <a href="tel:+919330226381" class="font-body text-body-md hover:underline">+91 93302 26381</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <p class="font-label text-label-sm uppercase text-light-secondary mb-gutter-xs">Explore Hinton</p>
+        <a href="https://www.hintonstudios.com/work" class="font-body text-body-md hover:underline">Work</a>
+        <a href="https://www.hintonstudios.com/blog" class="font-body text-body-md hover:underline">Blogs</a>
+        <a href="https://www.hintonstudios.com/services" class="font-body text-body-md hover:underline">Services</a>
+        <a href="https://www.hintonstudios.com/about" class="font-body text-body-md hover:underline">About</a>
+        <a href="https://www.hintonstudios.com/video-marketing-report" class="font-body text-body-md hover:underline">Free video planner</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <p class="font-label text-label-sm uppercase text-light-secondary mb-gutter-xs">Social &amp; Legal</p>
+        <a href="https://www.instagram.com/hinton.studios/" class="font-body text-body-md hover:underline">Instagram</a>
+        <a href="https://www.linkedin.com/company/hinton-studios/" class="font-body text-body-md hover:underline">LinkedIn</a>
+        <a href="https://youtube.com/@hinton.studios" class="font-body text-body-md hover:underline">YouTube</a>
+        <a href="https://www.hintonstudios.com/terms-and-conditions" class="font-body text-body-md hover:underline">Terms &amp; Conditions</a>
+        <a href="https://www.hintonstudios.com/privacy-policy" class="font-body text-body-md hover:underline">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin mt-gutter-lg pt-gutter-md border-t border-light-outline font-label text-label-sm text-light-on-surface-variant">
+      © 2026 Hinton Studios. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Jury evaluation tabs
+    const tabFilm = document.getElementById('tabFilmScore');
+    const tabTalent = document.getElementById('tabTalentEval');
+    const panelFilm = document.getElementById('panelFilmScore');
+    const panelTalent = document.getElementById('panelTalentEval');
+
+    tabFilm.addEventListener('click', () => {
+      panelFilm.hidden = false;
+      panelTalent.hidden = true;
+      tabFilm.className = 'px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+      tabTalent.className = 'px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+    });
+    tabTalent.addEventListener('click', () => {
+      panelFilm.hidden = true;
+      panelTalent.hidden = false;
+      tabTalent.className = 'px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+      tabFilm.className = 'px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+    });
+
+    // Timeline vs Rules tabs
+    const tabTimeline = document.getElementById('tabTimeline');
+    const tabRules = document.getElementById('tabRules');
+    const panelTimeline = document.getElementById('panelTimeline');
+    const panelRules = document.getElementById('panelRules');
+
+    tabTimeline.addEventListener('click', () => {
+      panelTimeline.hidden = false;
+      panelRules.hidden = true;
+      tabTimeline.className = 'px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+      tabRules.className = 'px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+    });
+    tabRules.addEventListener('click', () => {
+      panelTimeline.hidden = true;
+      panelRules.hidden = false;
+      tabRules.className = 'px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+      tabTimeline.className = 'px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+    });
+
+    // Live Creator Pass preview & form submit
+    const nameInput = document.getElementById('inputCreatorName');
+    const namePreview = document.getElementById('passNamePreview');
+    const rolePreview = document.getElementById('passRolePreview');
+    const craftBtns = document.querySelectorAll('.craft-btn');
+    let selectedCraft = 'Director';
+
+    nameInput.addEventListener('input', () => {
+      namePreview.textContent = nameInput.value.trim() || 'Your Name Here';
+    });
+
+    craftBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCraft = btn.dataset.craft;
+        rolePreview.textContent = selectedCraft.toUpperCase() + ' · SEASON 2 EARLY ACCESS';
+        craftBtns.forEach(b => {
+          b.className = 'craft-btn px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+        });
+        btn.className = 'craft-btn px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-outline font-label text-label-sm uppercase cursor-pointer';
+      });
+    });
+
+    const form = document.getElementById('creatorPassForm');
+    const confirmed = document.getElementById('passConfirmed');
+    const confirmText = document.getElementById('passConfirmText');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const creator = nameInput.value.trim() || 'Filmmaker';
+      confirmText.textContent = `Welcome, ${creator} (${selectedCraft}). Watch your inbox for Season 2 brief drops and the 1 January 2027 winner reveals.`;
+      form.hidden = true;
+      confirmed.hidden = false;
+    });
+
+    // Highlight active chapter in top rail
+    const navLinks = document.querySelectorAll('[data-chapter-nav]');
+    const sections = document.querySelectorAll('[data-chapter]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const ch = entry.target.dataset.chapter;
+          navLinks.forEach(link => {
+            if (link.dataset.chapterNav === ch) {
+              link.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'bg-riso-yellow');
+              link.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              link.classList.remove('bg-light-primary', 'text-light-on-primary');
+              if (link.dataset.chapterNav === '7') {
+                link.classList.add('bg-riso-yellow', 'text-light-on-surface');
+              } else {
+                link.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+              }
+            }
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+    sections.forEach(s => observer.observe(s));
+  </script>
+
+
+</body></html>

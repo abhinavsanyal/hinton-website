@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hinton Short Film Challenge — Joss Whedon AI Director Cut</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cinema-bg': '#090B10',
+            'cinema-panel': '#11141E',
+            'cinema-panel-alt': '#161B28',
+            'cinema-ink': '#F8FAFC',
+            'cinema-muted': '#94A3B8',
+            'cinema-border': '#283044',
+            'vfx-cyan': '#22D3EE',
+            'on-vfx-cyan': '#042F2E',
+            'director-crimson': '#BE123C',
+            'on-director-crimson': '#FFFFFF',
+            'director-rose': '#FB7185',
+            'slate-amber': '#FBBF24',
+            'on-slate-amber': '#090B10',
+          },
+          fontFamily: {
+            'display': ['"Syne"', 'sans-serif'],
+            'body': ['"Space Grotesk"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'hero': ['58px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '800' }],
+            'hero-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+            'act-title': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+            'act-title-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'card-title': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '27px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', fontWeight: '400' }],
+            'hud-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+            'hud-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Space+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ai-scanlines {
+      background-image: repeating-linear-gradient(0deg, rgba(34, 211, 238, 0.08) 0px, rgba(34, 211, 238, 0.08) 1px, transparent 1px, transparent 4px);
+    }
+    .ai-grid-overlay {
+      background-image: linear-gradient(to right, rgba(34, 211, 238, 0.14) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(34, 211, 238, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .director-glow-cyan { box-shadow: 0 0 28px rgba(34, 211, 238, 0.18); }
+    .director-glow-crimson { box-shadow: 0 0 28px rgba(244, 63, 94, 0.22); }
+    .viewfinder-corner { position: relative; }
+    .speech-callout::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 20px;
+      width: 14px;
+      height: 14px;
+      background: #FBBF24;
+      transform: rotate(45deg);
+    }
+
+    /* Live Cinema Motion & 3D Effects */
+    @keyframes recBlink {
+      0%, 49% { opacity: 1; transform: scale(1); }
+      50%, 100% { opacity: 0.25; transform: scale(0.85); }
+    }
+    .rec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #FB7185;
+      box-shadow: 0 0 10px #FB7185;
+      animation: recBlink 1.1s infinite;
+    }
+
+    @keyframes cinemaPan {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1.0) translate3d(0, 0, 0); }
+    }
+    .cinema-pan {
+      animation: cinemaPan 16s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes scanBeam {
+      0% { top: -10%; opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { top: 105%; opacity: 0; }
+    }
+    .ai-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #22D3EE, #FBBF24, #22D3EE, transparent);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+      animation: scanBeam 3.8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 28s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes holoShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .holo-card-bg {
+      background: linear-gradient(125deg, rgba(17,20,30,0.96) 0%, rgba(34,211,238,0.12) 35%, rgba(190,18,60,0.16) 65%, rgba(17,20,30,0.96) 100%);
+      background-size: 220% 220%;
+      animation: holoShimmer 7s ease infinite;
+    }
+
+    .scene-3d {
+      perspective: 1100px;
+    }
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+      position: relative;
+    }
+    .tilt-3d-inner {
+      transform: translateZ(24px);
+    }
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.16), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-3d:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rec-dot, .cinema-pan, .ai-scan-beam, .ticker-track, .holo-card-bg {
+        animation: none !important;
+      }
+      .tilt-3d {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cinema-bg text-cinema-ink font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Director's Camera HUD Header -->
+  <header class="sticky top-0 z-40 bg-cinema-bg/95 border-b border-cinema-border backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#act-1" class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 bg-director-crimson text-on-director-crimson font-display text-card-title">H</span>
+        <div class="flex flex-col">
+          <span class="font-display text-hud-lg uppercase leading-none">Hinton Studios</span>
+          <span class="font-mono text-hud-sm text-vfx-cyan flex items-center gap-1.5 mt-0.5"><span class="rec-dot" aria-hidden="true"></span>REC 24FPS // S01</span>
+        </div>
+      </a>
+
+      <!-- 7-Act Storyboard Rail -->
+      <nav aria-label="Director storyboard acts" class="hidden lg:flex items-center gap-1.5">
+        <a href="#act-1" data-act-nav="1" class="act-pill px-2.5 py-1.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase transition-colors">01 Hook</a>
+        <a href="#act-2" data-act-nav="2" class="act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors">02 Clash</a>
+        <a href="#act-3" data-act-nav="3" class="act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors">03 Montage</a>
+        <a href="#act-4" data-act-nav="4" class="act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors">04 Craft</a>
+        <a href="#act-5" data-act-nav="5" class="act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors">05 Stakes</a>
+        <a href="#act-6" data-act-nav="6" class="act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors">06 Reveal</a>
+        <a href="#act-7" data-act-nav="7" class="act-pill px-2.5 py-1.5 bg-slate-amber text-on-slate-amber font-mono text-hud-sm uppercase hover:bg-director-crimson hover:text-on-director-crimson transition-colors">07 Pass</a>
+      </nav>
+
+      <a href="#act-7" class="inline-flex items-center justify-center px-3 md:px-4 py-2 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase tracking-wider hover:opacity-90 transition-opacity whitespace-nowrap shrink-0">
+        Get Pass
+      </a>
+    </div>
+
+    <!-- Live Running Production Ticker -->
+    <div class="ticker-wrap overflow-hidden border-t border-cinema-border bg-cinema-panel py-1.5" aria-hidden="true">
+      <div class="ticker-track font-mono text-hud-sm uppercase tracking-wider text-cinema-muted">
+        <span class="px-6 text-vfx-cyan">● CHALLENGE LIVE: JURY WINDOW 26–31 DEC 2026</span>
+        <span class="px-6">₹1,00,000 PRIZE POOL</span>
+        <span class="px-6 text-slate-amber">4 CRAFT AWARDS + PAID BRIEF SPRINTS</span>
+        <span class="px-6">HUMAN DIRECTION · AI EXECUTION</span>
+        <span class="px-6 text-director-rose">WINNER REVEALS START 1 JAN 2027</span>
+        <span class="px-6 text-vfx-cyan">● CHALLENGE LIVE: JURY WINDOW 26–31 DEC 2026</span>
+        <span class="px-6">₹1,00,000 PRIZE POOL</span>
+        <span class="px-6 text-slate-amber">4 CRAFT AWARDS + PAID BRIEF SPRINTS</span>
+        <span class="px-6">HUMAN DIRECTION · AI EXECUTION</span>
+        <span class="px-6 text-director-rose">WINNER REVEALS START 1 JAN 2027</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12 flex flex-col gap-12">
+
+    <!-- ACT I: THE HOOK (DIRECTOR'S AI VIEWFINDER) -->
+    <section id="act-1" data-act="1" class="bg-cinema-panel border border-cinema-border p-6 md:p-10 director-glow-cyan">
+      <!-- Slate Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-2.5 py-1 bg-cinema-panel-alt border border-vfx-cyan text-vfx-cyan font-mono text-hud-sm uppercase">ACT I · COLD OPEN</span>
+          <span class="px-2.5 py-1 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase">JURY WINDOW: 26–31 DEC 2026</span>
+        </div>
+        <span class="font-mono text-hud-sm text-slate-amber uppercase"><span id="liveTimecode">TC 00:00:01:00</span> // ₹1,00,000 POOL</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6 items-start">
+          <div class="relative inline-block bg-slate-amber text-on-slate-amber px-4 py-2 font-mono text-hud-sm uppercase speech-callout">
+            &#34;Wait. No 100k followers required to direct?&#34;
+          </div>
+
+          <h1 class="font-display text-hero-mobile md:text-hero text-cinema-ink text-balance">
+            One film. <span class="text-director-rose">One feeling.</span> A chance to be discovered.
+          </h1>
+
+          <p class="font-body text-body-lg text-cinema-muted max-w-prose">
+            An India-wide challenge for original short films made with AI or shaped with AI in the creative process. Bring a point of view. Make every frame count.
+          </p>
+
+          <div class="bg-cinema-panel-alt border-l-4 border-vfx-cyan p-4 w-full">
+            <p class="font-mono text-hud-sm text-vfx-cyan uppercase">DIRECTOR&#39;S NOTE // LIVE STATUS</p>
+            <p class="font-body text-body-md text-cinema-ink mt-1">
+              Season 1 jury &amp; verification runs 26–31 December 2026. Winner reveals begin 1 January 2027. Claim your Creator Pass below for Season 2 brief drops.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#act-2" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-lg uppercase hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">movie_filter</span>
+              <span>Roll Act II · The Clash</span>
+            </a>
+            <a href="#act-5" class="inline-flex items-center justify-center px-6 py-3.5 bg-cinema-panel-alt text-cinema-ink border border-cinema-border font-mono text-hud-lg uppercase hover:border-vfx-cyan transition-colors">
+              <span>See ₹1,00,000 Stakes</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D AI Director's Viewfinder -->
+        <div class="lg:col-span-6 scene-3d">
+          <div class="tilt-3d bg-cinema-bg border border-cinema-border p-3 director-glow-cyan">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <!-- Viewfinder Mode Switcher -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-cinema-border relative z-10">
+              <span class="font-mono text-hud-sm text-vfx-cyan flex items-center gap-1.5"><span class="rec-dot" aria-hidden="true"></span>AI VIEWFINDER // MONITOR 01</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-vf-mode="final" class="vf-btn px-2.5 py-1 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer">Final Cut</button>
+                <button type="button" data-vf-mode="ai" class="vf-btn px-2.5 py-1 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">AI Neural Pass</button>
+                <button type="button" data-vf-mode="script" class="vf-btn px-2.5 py-1 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">Script</button>
+              </div>
+            </div>
+
+            <!-- Widescreen Monitor Frame -->
+            <div class="relative aspect-video overflow-hidden border border-cinema-border bg-cinema-bg">
+              <img src="images/image_1.png" alt="Graphic novel director looking through a glowing holographic AI camera viewfinder" class="w-full h-full object-cover cinema-pan">
+              <div class="ai-scan-beam" aria-hidden="true"></div>
+
+              <!-- AI Neural Pass Overlay (toggled) -->
+              <div id="vfAiOverlay" hidden class="absolute inset-0 ai-grid-overlay ai-scanlines pointer-events-none flex flex-col justify-between p-4">
+                <div class="flex justify-between font-mono text-hud-sm text-vfx-cyan">
+                  <span class="bg-cinema-bg/90 px-2 py-0.5 border border-vfx-cyan">AI DEPTH MAP: ACTIVE</span>
+                  <span class="bg-cinema-bg/90 px-2 py-0.5 border border-vfx-cyan">24.000 FPS</span>
+                </div>
+                <div class="bg-cinema-bg/90 border border-vfx-cyan p-2.5 self-start">
+                  <p class="font-mono text-hud-sm text-vfx-cyan">PROMPT: HUMAN DIRECTION + AI EXECUTION // ANAMORPHIC 2.39:1</p>
+                </div>
+              </div>
+
+              <!-- Script Overlay (toggled) -->
+              <div id="vfScriptOverlay" hidden class="absolute inset-0 bg-cinema-bg/85 p-6 flex flex-col justify-center gap-2">
+                <p class="font-mono text-hud-sm text-slate-amber uppercase">SCENE 01 // INT. BENGALURU STUDIO - NIGHT</p>
+                <p class="font-mono text-body-md text-cinema-ink">A lone director stares into the AI monitor. No studio gatekeepers. No follower-count tax. Just one frame that makes you feel something.</p>
+                <p class="font-mono text-hud-sm text-director-rose uppercase mt-2">CUT TO: YOUR SUBMISSION.</p>
+              </div>
+            </div>
+
+            <!-- Monitor Footer + Showreel Play -->
+            <div class="pt-3 flex items-center justify-between gap-4 relative z-10">
+              <div>
+                <p class="font-mono text-hud-sm text-cinema-muted uppercase">HINTON STUDIOS · BENGALURU, INDIA</p>
+                <p class="font-display text-card-title text-cinema-ink">Human direction. AI execution.</p>
+              </div>
+              <a href="https://youtu.be/Vm56S7-wYHQ" target="_blank" rel="noopener" aria-label="Watch the Hinton Studios showreel" class="inline-flex items-center gap-2 px-4 py-2.5 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase hover:opacity-90 transition-opacity shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">play_arrow</span>
+                <span>Watch Reel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Production Specs -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-6 border-t border-cinema-border">
+        <div class="bg-cinema-panel-alt border border-cinema-border p-4">
+          <span class="font-mono text-hud-sm text-vfx-cyan block">TERRITORY</span>
+          <span class="font-display text-card-title text-cinema-ink mt-1 block">Pan India</span>
+        </div>
+        <div class="bg-cinema-panel-alt border border-cinema-border p-4">
+          <span class="font-mono text-hud-sm text-director-rose block">ENTRY FEE</span>
+          <span class="font-display text-card-title text-cinema-ink mt-1 block">Free</span>
+        </div>
+        <div class="bg-cinema-panel-alt border border-cinema-border p-4">
+          <span class="font-mono text-hud-sm text-slate-amber block">ELIGIBILITY</span>
+          <span class="font-display text-card-title text-cinema-ink mt-1 block">18+ Creators</span>
+        </div>
+        <div class="bg-cinema-panel-alt border border-cinema-border p-4">
+          <span class="font-mono text-hud-sm text-vfx-cyan block">FORMAT</span>
+          <span class="font-display text-card-title text-cinema-ink mt-1 block">Solo or Team</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: THE CLASH (THE STORY) -->
+    <section id="act-2" data-act="2" class="bg-cinema-panel border border-cinema-border p-6 md:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-cinema-panel-alt border border-director-crimson text-director-rose font-mono text-hud-sm uppercase">ACT II · THE INCITING INCIDENT</span>
+        <span class="font-mono text-hud-sm text-cinema-muted">THE WORK COMES FIRST</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 scene-3d">
+          <div class="tilt-3d border border-cinema-border bg-cinema-bg p-2 overflow-hidden director-glow-cyan">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="overflow-hidden">
+              <img src="images/image_2.png" alt="Graphic-novel illustration of a calm indie film director framing a shot through a glowing cyan AI storyboard while social media noise fades into the background" class="w-full aspect-video object-cover cinema-pan">
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-5 items-start">
+          <span class="font-mono text-hud-sm text-vfx-cyan uppercase">INT. THE ALGORITHM - NIGHT</span>
+          <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink text-balance">
+            Not a popularity contest. A chance to be seen for your craft.
+          </h2>
+          <p class="font-body text-body-lg text-cinema-muted">
+            The challenge puts original filmmaking in front of people who actually make films. The jury looks at the work itself — never the size of a creator&#39;s audience.
+          </p>
+          <blockquote class="bg-cinema-panel-alt border-l-4 border-director-crimson p-5 w-full">
+            <p class="font-display text-card-title text-cinema-ink">
+              &#34;A strong film can open a door. The process behind it can show who should walk through.&#34;
+            </p>
+            <p class="font-body text-body-md text-cinema-muted mt-2">
+              Film scoring determines the prize results. A separate look at role, workflow, and reliability helps Hinton identify creators for future production briefs.
+            </p>
+          </blockquote>
+          <a href="#act-3" class="inline-flex items-center gap-2 px-6 py-3 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-lg uppercase hover:opacity-90 transition-opacity">
+            <span>Cut To Act III · The Montage</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: THE MONTAGE (4-STEP DISCOVERY) -->
+    <section id="act-3" data-act="3" class="bg-cinema-panel border border-cinema-border p-6 md:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-cinema-panel-alt border border-vfx-cyan text-vfx-cyan font-mono text-hud-sm uppercase">ACT III · THE MONTAGE</span>
+        <span class="font-mono text-hud-sm text-cinema-muted">FROM FILM TO OPPORTUNITY</span>
+      </div>
+
+      <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink mb-3">Four scenes. One bigger opportunity.</h2>
+      <p class="font-body text-body-lg text-cinema-muted max-w-prose mb-8">
+        The film shows your creative instinct, and the process reveals the filmmaker behind it.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch scene-3d">
+        <article class="tilt-3d bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col gap-4 hover:border-vfx-cyan transition-colors h-full">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="flex items-center justify-between border-b border-cinema-border pb-3">
+            <span class="font-mono text-hud-sm text-vfx-cyan">SHOT 01</span>
+            <span class="px-2 py-0.5 bg-slate-amber text-on-slate-amber font-mono text-hud-sm">HOOK</span>
+          </div>
+          <h3 class="font-display text-card-title text-cinema-ink">Make us feel.</h3>
+          <p class="font-body text-body-md text-cinema-muted">Create an original short film with AI-generated or AI-assisted filmmaking. The story and creative decisions are yours.</p>
+        </article>
+
+        <article class="tilt-3d bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col gap-4 hover:border-vfx-cyan transition-colors h-full">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="flex items-center justify-between border-b border-cinema-border pb-3">
+            <span class="font-mono text-hud-sm text-vfx-cyan">SHOT 02</span>
+            <span class="font-mono text-hud-sm text-cinema-muted">CUT</span>
+          </div>
+          <h3 class="font-display text-card-title text-cinema-ink">Put your work forward.</h3>
+          <p class="font-body text-body-md text-cinema-muted">Submit with a viewing link, synopsis, credits, AI-tool disclosure, and a short workflow note.</p>
+        </article>
+
+        <article class="tilt-3d bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col gap-4 hover:border-vfx-cyan transition-colors h-full">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="flex items-center justify-between border-b border-cinema-border pb-3">
+            <span class="font-mono text-hud-sm text-vfx-cyan">SHOT 03</span>
+            <span class="font-mono text-hud-sm text-cinema-muted">VFX</span>
+          </div>
+          <h3 class="font-display text-card-title text-cinema-ink">Show how you made it.</h3>
+          <p class="font-body text-body-md text-cinema-muted">Shortlisted creators share a brief process walkthrough or supporting evidence. Craft behind the frame matters.</p>
+        </article>
+
+        <article class="tilt-3d bg-director-crimson text-on-director-crimson border border-director-crimson p-6 flex flex-col gap-4 director-glow-crimson h-full">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="flex items-center justify-between border-b border-white/25 pb-3">
+            <span class="font-mono text-hud-sm">SHOT 04</span>
+            <span class="px-2 py-0.5 bg-cinema-bg text-vfx-cyan font-mono text-hud-sm">DISCOVERED</span>
+          </div>
+          <h3 class="font-display text-card-title">Get discovered.</h3>
+          <p class="font-body text-body-md text-on-director-crimson">Prize winners, Craft Award recipients, and standout creators may be invited to paid briefs and Hinton&#39;s Creator Network.</p>
+        </article>
+      </div>
+
+      <div class="mt-8 flex justify-end">
+        <a href="#act-4" class="inline-flex items-center gap-2 px-6 py-3 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-lg uppercase hover:opacity-90 transition-opacity">
+          <span>Inspect Craft &amp; Jury · Act IV</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ACT IV: THE CRAFT & JURY PROOF -->
+    <section id="act-4" data-act="4" class="bg-cinema-panel border border-cinema-border p-6 md:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-cinema-panel-alt border border-director-crimson text-director-rose font-mono text-hud-sm uppercase">ACT IV · THE PROOF</span>
+        <span class="font-mono text-hud-sm text-cinema-muted">CRAFT AWARDS &amp; JURY RUBRIC</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Craft Awards -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink">Great craft deserves its own spotlight.</h2>
+          <p class="font-body text-body-md text-cinema-muted">Each Craft Award recipient receives an invitation to a Hinton paid brief sprint.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-cinema-panel-alt border border-cinema-border p-5">
+              <span class="font-mono text-hud-sm text-director-rose">CRAFT 01</span>
+              <h3 class="font-display text-card-title text-cinema-ink mt-1">Best Editing</h3>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Choices that give a story its pace, shape, and clarity.</p>
+            </div>
+            <div class="bg-cinema-panel-alt border border-cinema-border p-5">
+              <span class="font-mono text-hud-sm text-director-rose">CRAFT 02</span>
+              <h3 class="font-display text-card-title text-cinema-ink mt-1">Best Sound Design</h3>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Sound that deepens the world and makes moments land.</p>
+            </div>
+            <div class="bg-cinema-panel-alt border border-cinema-border p-5">
+              <span class="font-mono text-hud-sm text-vfx-cyan">CRAFT 03</span>
+              <h3 class="font-display text-card-title text-cinema-ink mt-1">Best AI Craft</h3>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Thoughtful, skilful use of AI in service of the film.</p>
+            </div>
+            <div class="bg-cinema-panel-alt border border-cinema-border p-5">
+              <span class="font-mono text-hud-sm text-vfx-cyan">CRAFT 04</span>
+              <h3 class="font-display text-card-title text-cinema-ink mt-1">Best Visuals</h3>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Distinctive visual direction, composition, and execution.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jury Monitor -->
+        <div class="lg:col-span-6 bg-cinema-bg border border-cinema-border p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-card-title text-cinema-ink">First the film. Then the filmmaker.</h3>
+            <div class="flex gap-2">
+              <button type="button" id="wTabFilm" class="px-3 py-1.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer">Film Score</button>
+              <button type="button" id="wTabTalent" class="px-3 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">Talent Eval</button>
+            </div>
+          </div>
+
+          <div id="wPanelFilm" class="bg-cinema-panel-alt border-l-4 border-vfx-cyan p-4">
+            <p class="font-display text-card-title text-cinema-ink">Decides the cash prizes.</p>
+            <p class="font-body text-body-md text-cinema-muted mt-1">The jury evaluates storytelling and filmmaking in the submitted film. Likes and public view counts do not decide winners.</p>
+          </div>
+          <div id="wPanelTalent" hidden class="bg-cinema-panel-alt border-l-4 border-director-crimson p-4">
+            <p class="font-display text-card-title text-cinema-ink">Informs future invitations.</p>
+            <p class="font-body text-body-md text-cinema-muted mt-1">For shortlisted creators, Hinton separately reviews process evidence, contribution, craft depth, and communication.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-cinema-panel border border-cinema-border p-4">
+              <span class="font-mono text-hud-sm text-vfx-cyan">01</span>
+              <h4 class="font-display text-body-lg font-bold text-cinema-ink mt-1">Story &amp; feeling</h4>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Point of view and emotional impact.</p>
+            </div>
+            <div class="bg-cinema-panel border border-cinema-border p-4">
+              <span class="font-mono text-hud-sm text-vfx-cyan">02</span>
+              <h4 class="font-display text-body-lg font-bold text-cinema-ink mt-1">Direction</h4>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Pacing and immersive visual choices.</p>
+            </div>
+            <div class="bg-cinema-panel border border-cinema-border p-4">
+              <span class="font-mono text-hud-sm text-vfx-cyan">03</span>
+              <h4 class="font-display text-body-lg font-bold text-cinema-ink mt-1">Visual &amp; AI craft</h4>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Lighting, continuity, and problem-solving.</p>
+            </div>
+            <div class="bg-cinema-panel border border-cinema-border p-4">
+              <span class="font-mono text-hud-sm text-vfx-cyan">04</span>
+              <h4 class="font-display text-body-lg font-bold text-cinema-ink mt-1">Editing &amp; sound</h4>
+              <p class="font-body text-body-md text-cinema-muted mt-1">Rhythm, dialogue, and unified sound.</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <a href="#act-5" class="inline-flex items-center gap-2 px-5 py-2.5 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase">
+              <span>See The Stakes · Act V</span>
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: THE STAKES (PRIZES, TIMELINE, RULES) -->
+    <section id="act-5" data-act="5" class="bg-cinema-panel border border-cinema-border p-6 md:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-cinema-panel-alt border border-slate-amber text-slate-amber font-mono text-hud-sm uppercase">ACT V · THE STAKES</span>
+        <span class="font-mono text-hud-sm text-cinema-muted">₹1,00,000 PRIZE POOL &amp; CALL SHEET</span>
+      </div>
+
+      <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink mb-6">₹1,00,000. Three winning films.</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 scene-3d">
+        <article class="tilt-3d bg-director-crimson text-on-director-crimson p-6 director-glow-crimson flex flex-col justify-between gap-6">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <div class="flex justify-between items-center">
+            <span class="font-mono text-hud-sm uppercase">1st Prize</span>
+            <span class="px-2 py-0.5 bg-slate-amber text-on-slate-amber font-mono text-hud-sm">GRAND PRIZE</span>
+          </div>
+          <div class="font-display text-act-title-mobile md:text-act-title tabular-nums">₹50,000</div>
+          <p class="font-mono text-hud-sm uppercase">Reveal · 1 January 2027</p>
+        </article>
+        <article class="tilt-3d bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col justify-between gap-6 hover:border-vfx-cyan transition-colors">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="font-mono text-hud-sm text-cinema-muted uppercase">2nd Prize</span>
+          <div class="font-display text-act-title-mobile md:text-act-title text-cinema-ink tabular-nums">₹30,000</div>
+          <p class="font-mono text-hud-sm text-vfx-cyan uppercase">Reveal · 2 January 2027</p>
+        </article>
+        <article class="tilt-3d bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col justify-between gap-6 hover:border-vfx-cyan transition-colors">
+          <div class="tilt-glare" aria-hidden="true"></div>
+          <span class="font-mono text-hud-sm text-cinema-muted uppercase">3rd Prize</span>
+          <div class="font-display text-act-title-mobile md:text-act-title text-cinema-ink tabular-nums">₹20,000</div>
+          <p class="font-mono text-hud-sm text-vfx-cyan uppercase">Reveal · 3 January 2027</p>
+        </article>
+      </div>
+
+      <!-- Call Sheet vs Rules Toggle -->
+      <div class="bg-cinema-bg border border-cinema-border p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-cinema-border">
+          <div class="flex gap-2">
+            <button type="button" id="wTabCal" class="px-4 py-2 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer">Call Sheet (Calendar)</button>
+            <button type="button" id="wTabRules" class="px-4 py-2 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">Entry Brief (Rules)</button>
+          </div>
+          <span class="font-mono text-hud-sm text-cinema-muted">Subject to ID &amp; rights verification</span>
+        </div>
+
+        <div id="wPanelCal" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-cinema-panel border border-cinema-border p-4"><span class="font-mono text-hud-sm text-cinema-muted">5 DEC 2026</span><h3 class="font-display text-card-title text-cinema-ink">Public Launch</h3><p class="font-body text-body-md text-cinema-muted">Season 1 opens across India.</p></div>
+          <div class="bg-cinema-panel border border-cinema-border p-4"><span class="font-mono text-hud-sm text-cinema-muted">25 DEC 2026</span><h3 class="font-display text-card-title text-cinema-ink">Submissions Close</h3><p class="font-body text-body-md text-cinema-muted">Entry window closes 11:59 PM IST.</p></div>
+          <div class="bg-cinema-panel-alt border border-vfx-cyan p-4"><span class="font-mono text-hud-sm text-vfx-cyan">26–31 DEC 2026 · NOW</span><h3 class="font-display text-card-title text-cinema-ink">Jury &amp; Verification</h3><p class="font-body text-body-md text-cinema-muted">Eligibility checks, film reviews, process verification.</p></div>
+          <div class="bg-cinema-panel border border-cinema-border p-4"><span class="font-mono text-hud-sm text-director-rose">1–4 JAN 2027</span><h3 class="font-display text-card-title text-cinema-ink">Winner &amp; Craft Reveals</h3><p class="font-body text-body-md text-cinema-muted">1st–3rd Prizes (Jan 1–3) + Craft Awards &amp; Creator Network (Jan 4).</p></div>
+        </div>
+
+        <div id="wPanelRules" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Open across India; free to enter.</div>
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Entrants 18+; individuals and teams welcome.</div>
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Original AI-generated or AI-assisted, human-led storytelling.</div>
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Any language; non-English requires English subtitles.</div>
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Up to 2 films per person/team; creators retain ownership.</div>
+          <div class="bg-cinema-panel border border-cinema-border p-4 font-body text-body-md text-cinema-ink">✳ Disclose AI tools, third-party assets, music, and licences.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VI: THE REVEAL (FAQ) -->
+    <section id="act-6" data-act="6" class="bg-cinema-panel border border-cinema-border p-6 md:p-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-cinema-panel-alt border border-vfx-cyan text-vfx-cyan font-mono text-hud-sm uppercase">ACT VI · DIRECTOR&#39;S COMMENTARY</span>
+        <span class="font-mono text-hud-sm text-cinema-muted">FAQ</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink">The season may end. The next story is yours to make.</h2>
+          <p class="font-body text-body-lg text-cinema-muted">Clear answers on rights, AI tools, and how Hinton discovers filmmakers.</p>
+          <a href="#act-7" class="inline-flex items-center gap-2 px-6 py-3 bg-director-crimson text-on-director-crimson font-mono text-hud-lg uppercase self-start">
+            <span>Final Act · Claim Director Pass</span>
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4" open><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Who could enter Season 1?</summary><p class="font-body text-body-md text-cinema-muted mt-2">Open across India to creators aged 18 or older, entering individually or as a team.</p></details>
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4"><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Did a film have to be made entirely with AI?</summary><p class="font-body text-body-md text-cinema-muted mt-2">No. AI-generated and AI-assisted films were both eligible, with human-led storytelling and tool disclosure.</p></details>
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4"><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Could creators submit in a language other than English?</summary><p class="font-body text-body-md text-cinema-muted mt-2">Yes. Films could be in any language; non-English entries required English subtitles.</p></details>
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4"><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Did social-media views decide the winners?</summary><p class="font-body text-body-md text-cinema-muted mt-2">No. Likes and views did not determine cash-prize winners. The jury evaluated films against challenge criteria.</p></details>
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4"><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Did winning guarantee a job at Hinton?</summary><p class="font-body text-body-md text-cinema-muted mt-2">No. Participation and prizes did not guarantee employment. Selected creators could be invited to paid briefs or Creator Network.</p></details>
+          <details class="bg-cinema-panel-alt border border-cinema-border p-4"><summary class="font-display text-card-title text-cinema-ink cursor-pointer">Who owns the submitted film?</summary><p class="font-body text-body-md text-cinema-muted mt-2">Creators retain ownership. Showcase permission and commercial use are governed by official rules and written agreements.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VII: END CREDITS & DIRECTOR PASS REGISTRATION -->
+    <section id="act-7" data-act="7" class="bg-cinema-panel border border-vfx-cyan p-6 md:p-10 director-glow-cyan">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-cinema-border">
+        <span class="px-2.5 py-1 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase">ACT VII · FADE IN: YOUR CREDITS</span>
+        <span class="font-mono text-hud-sm text-vfx-cyan uppercase">SEASON 2 BRIEF DROPS &amp; CREATOR NETWORK</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <h2 class="font-display text-act-title-mobile md:text-act-title text-cinema-ink">Claim your Hinton Director Pass.</h2>
+          <p class="font-body text-body-lg text-cinema-muted">Get first access to Season 2 challenge briefs, Craft Award spotlights, and paid studio sprint invitations.</p>
+
+          <div class="scene-3d">
+            <div class="tilt-3d border border-cinema-border bg-cinema-bg p-2 overflow-hidden">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="overflow-hidden">
+                <img src="images/image_3.png" alt="Comic movie poster of a filmmaker stepping into a cyan and crimson spotlight" class="w-full aspect-video object-cover cinema-pan">
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Holographic Director's Slate Pass -->
+          <div class="scene-3d">
+            <div class="tilt-3d holo-card-bg border-2 border-vfx-cyan p-5 director-glow-cyan">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="flex justify-between items-center border-b border-cinema-border pb-3 relative z-10">
+                <span class="font-mono text-hud-sm text-vfx-cyan uppercase flex items-center gap-1.5"><span class="rec-dot" aria-hidden="true"></span>HINTON STUDIOS // DIRECTOR PASS</span>
+                <span class="px-2 py-0.5 bg-slate-amber text-on-slate-amber font-mono text-hud-sm">#HS-2027-01</span>
+              </div>
+              <div class="mt-4 relative z-10">
+                <p class="font-display text-act-title-mobile text-cinema-ink" id="wPassName">Your Name Here</p>
+                <p class="font-mono text-hud-sm text-director-rose uppercase mt-1" id="wPassRole">DIRECTOR · SEASON 2 EARLY ACCESS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="wPassForm" class="bg-cinema-panel-alt border border-cinema-border p-6 flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-mono text-hud-sm uppercase text-vfx-cyan">Creator or Studio Name</span>
+              <input id="wInputName" type="text" required placeholder="e.g., Aarav Mehta / FrameZero" class="w-full px-4 py-2.5 bg-cinema-bg text-cinema-ink border border-cinema-border font-body text-body-md focus:border-vfx-cyan focus:ring-0">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-mono text-hud-sm uppercase text-vfx-cyan">Email Address</span>
+              <input id="wInputEmail" type="email" required placeholder="director@studio.in" class="w-full px-4 py-2.5 bg-cinema-bg text-cinema-ink border border-cinema-border font-body text-body-md focus:border-vfx-cyan focus:ring-0">
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-hud-sm uppercase text-vfx-cyan">Primary Craft</span>
+              <div class="grid grid-cols-2 gap-2" id="wCraftGrid">
+                <button type="button" data-craft="Director" class="w-craft-btn px-3 py-2 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer">Director</button>
+                <button type="button" data-craft="Editor" class="w-craft-btn px-3 py-2 bg-cinema-bg text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">Editor</button>
+                <button type="button" data-craft="Sound Designer" class="w-craft-btn px-3 py-2 bg-cinema-bg text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">Sound Designer</button>
+                <button type="button" data-craft="AI Visualist" class="w-craft-btn px-3 py-2 bg-cinema-bg text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer">AI Visualist</button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-mono text-hud-sm uppercase text-vfx-cyan">Showreel or Film Link (Optional)</span>
+              <input type="url" placeholder="https://vimeo.com/your-reel" class="w-full px-4 py-2.5 bg-cinema-bg text-cinema-ink border border-cinema-border font-body text-body-md focus:border-vfx-cyan focus:ring-0">
+            </label>
+
+            <button type="submit" class="w-full py-3.5 bg-director-crimson text-on-director-crimson font-mono text-hud-lg uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer mt-2">
+              Issue Director Pass
+            </button>
+
+            <p class="font-body text-body-md text-cinema-muted">
+              Winning or participating does not guarantee employment. Craft Award recipients receive a paid-sprint invitation; other creators may be considered via opt-in selection.
+            </p>
+          </form>
+
+          <div id="wPassSuccess" hidden class="bg-cinema-bg border-2 border-vfx-cyan p-8 flex flex-col gap-4 director-glow-cyan">
+            <span class="px-2.5 py-1 bg-slate-amber text-on-slate-amber font-mono text-hud-sm uppercase self-start">PASS ISSUED · #HS-2027-01</span>
+            <h3 class="font-display text-act-title-mobile text-cinema-ink">You&#39;re on the Hinton Call Sheet.</h3>
+            <p id="wPassSuccessMsg" class="font-body text-body-lg text-cinema-muted"></p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://www.instagram.com/hinton.studios/" target="_blank" rel="noopener" class="px-4 py-2 bg-cinema-panel text-cinema-ink border border-cinema-border font-mono text-hud-sm uppercase">Follow Instagram</a>
+              <a href="https://wa.me/919330226381" target="_blank" rel="noopener" class="px-4 py-2 bg-director-crimson text-on-director-crimson font-mono text-hud-sm uppercase">Join WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-cinema-border bg-cinema-panel py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <p class="font-display text-card-title text-cinema-ink">Hinton Studios</p>
+        <p class="font-body text-body-md text-cinema-muted mt-2">Human-directed AI filmmaking and video production for brands worldwide.</p>
+        <p class="font-mono text-hud-sm text-vfx-cyan mt-3">Bengaluru, India · USA, UAE, UK &amp; Singapore</p>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <p class="font-mono text-hud-sm text-director-rose uppercase mb-1">Contact Us</p>
+        <a href="mailto:abhinava@hintonstudios.com" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">abhinava@hintonstudios.com</a>
+        <a href="mailto:avkash@hintonstudios.com" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">avkash@hintonstudios.com</a>
+        <a href="mailto:souvik@hintonstudios.com" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">souvik@hintonstudios.com</a>
+        <a href="tel:+919330226381" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">+91 93302 26381</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <p class="font-mono text-hud-sm text-director-rose uppercase mb-1">Explore Hinton</p>
+        <a href="https://www.hintonstudios.com/work" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Work</a>
+        <a href="https://www.hintonstudios.com/blog" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Blogs</a>
+        <a href="https://www.hintonstudios.com/services" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Services</a>
+        <a href="https://www.hintonstudios.com/about" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">About</a>
+        <a href="https://www.hintonstudios.com/video-marketing-report" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Free video planner</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <p class="font-mono text-hud-sm text-director-rose uppercase mb-1">Social &amp; Legal</p>
+        <a href="https://www.instagram.com/hinton.studios/" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Instagram</a>
+        <a href="https://www.linkedin.com/company/hinton-studios/" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">LinkedIn</a>
+        <a href="https://youtube.com/@hinton.studios" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">YouTube</a>
+        <a href="https://www.hintonstudios.com/terms-and-conditions" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Terms &amp; Conditions</a>
+        <a href="https://www.hintonstudios.com/privacy-policy" class="font-body text-body-md text-cinema-muted hover:text-cinema-ink">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 md:px-6 mt-8 pt-4 border-t border-cinema-border font-mono text-hud-sm text-cinema-muted">
+      © 2026 Hinton Studios. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // AI Viewfinder mode switcher
+    const vfBtns = document.querySelectorAll('.vf-btn');
+    const vfAiOverlay = document.getElementById('vfAiOverlay');
+    const vfScriptOverlay = document.getElementById('vfScriptOverlay');
+    vfBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.vfMode;
+        vfAiOverlay.hidden = mode !== 'ai';
+        vfScriptOverlay.hidden = mode !== 'script';
+        vfBtns.forEach(b => {
+          b.className = 'vf-btn px-2.5 py-1 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+        });
+        btn.className = 'vf-btn px-2.5 py-1 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      });
+    });
+
+    // Jury evaluation toggle
+    const wTabFilm = document.getElementById('wTabFilm');
+    const wTabTalent = document.getElementById('wTabTalent');
+    const wPanelFilm = document.getElementById('wPanelFilm');
+    const wPanelTalent = document.getElementById('wPanelTalent');
+    wTabFilm.addEventListener('click', () => {
+      wPanelFilm.hidden = false; wPanelTalent.hidden = true;
+      wTabFilm.className = 'px-3 py-1.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      wTabTalent.className = 'px-3 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+    });
+    wTabTalent.addEventListener('click', () => {
+      wPanelFilm.hidden = true; wPanelTalent.hidden = false;
+      wTabTalent.className = 'px-3 py-1.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      wTabFilm.className = 'px-3 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+    });
+
+    // Call sheet vs Rules toggle
+    const wTabCal = document.getElementById('wTabCal');
+    const wTabRules = document.getElementById('wTabRules');
+    const wPanelCal = document.getElementById('wPanelCal');
+    const wPanelRules = document.getElementById('wPanelRules');
+    wTabCal.addEventListener('click', () => {
+      wPanelCal.hidden = false; wPanelRules.hidden = true;
+      wTabCal.className = 'px-4 py-2 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      wTabRules.className = 'px-4 py-2 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+    });
+    wTabRules.addEventListener('click', () => {
+      wPanelCal.hidden = true; wPanelRules.hidden = false;
+      wTabRules.className = 'px-4 py-2 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      wTabCal.className = 'px-4 py-2 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+    });
+
+    // Live Director Pass
+    const wInputName = document.getElementById('wInputName');
+    const wPassName = document.getElementById('wPassName');
+    const wPassRole = document.getElementById('wPassRole');
+    const wCraftBtns = document.querySelectorAll('.w-craft-btn');
+    let wCraft = 'Director';
+
+    wInputName.addEventListener('input', () => {
+      wPassName.textContent = wInputName.value.trim() || 'Your Name Here';
+    });
+    wCraftBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        wCraft = btn.dataset.craft;
+        wPassRole.textContent = wCraft.toUpperCase() + ' · SEASON 2 EARLY ACCESS';
+        wCraftBtns.forEach(b => {
+          b.className = 'w-craft-btn px-3 py-2 bg-cinema-bg text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase cursor-pointer';
+        });
+        btn.className = 'w-craft-btn px-3 py-2 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase cursor-pointer';
+      });
+    });
+
+    const wPassForm = document.getElementById('wPassForm');
+    const wPassSuccess = document.getElementById('wPassSuccess');
+    const wPassSuccessMsg = document.getElementById('wPassSuccessMsg');
+    wPassForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = wInputName.value.trim() || 'Director';
+      wPassSuccessMsg.textContent = `Welcome, ${name} (${wCraft}). Watch your inbox for Season 2 brief drops and the 1 January 2027 winner reveals.`;
+      wPassForm.hidden = true;
+      wPassSuccess.hidden = false;
+    });
+
+    // Live 24fps SMPTE Timecode
+    const liveTimecode = document.getElementById('liveTimecode');
+    if (liveTimecode) {
+      let frameCount = 24;
+      setInterval(() => {
+        frameCount++;
+        const f = frameCount % 24;
+        const totalSec = Math.floor(frameCount / 24);
+        const s = totalSec % 60;
+        const m = Math.floor(totalSec / 60) % 60;
+        const h = Math.floor(totalSec / 3600);
+        const pad = (n) => String(n).padStart(2, '0');
+        liveTimecode.textContent = `TC ${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
+      }, 1000 / 24);
+    }
+
+    // 3D Perspective Mouse-Tilt & Specular Glare
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        const glare = card.querySelector('.tilt-glare');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotateY = (x - 0.5) * 10;
+          const rotateX = (0.5 - y) * 10;
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
+          if (glare) {
+            glare.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+            glare.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+          }
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+    }
+
+    // Active Storyboard Rail Scroll-Spy
+    const actSections = document.querySelectorAll('section[data-act]');
+    const actNavPills = document.querySelectorAll('.act-pill');
+    if ('IntersectionObserver' in window && actSections.length && actNavPills.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeAct = entry.target.dataset.act;
+            actNavPills.forEach((pill) => {
+              const isCurrent = pill.dataset.actNav === activeAct;
+              if (pill.dataset.actNav === '7' && !isCurrent) {
+                pill.className = 'act-pill px-2.5 py-1.5 bg-slate-amber text-on-slate-amber font-mono text-hud-sm uppercase hover:bg-director-crimson hover:text-on-director-crimson transition-colors';
+              } else if (isCurrent) {
+                pill.className = 'act-pill px-2.5 py-1.5 bg-vfx-cyan text-on-vfx-cyan font-mono text-hud-sm uppercase transition-colors';
+              } else {
+                pill.className = 'act-pill px-2.5 py-1.5 bg-cinema-panel text-cinema-muted border border-cinema-border font-mono text-hud-sm uppercase hover:text-cinema-ink transition-colors';
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -50% 0px' });
+      actSections.forEach((sec) => observer.observe(sec));
+    }
+  </script>
+
+
+</body></html>
