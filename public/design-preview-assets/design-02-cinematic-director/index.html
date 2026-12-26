@@ -175,6 +175,27 @@
 :root { --hinton-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 body, body *:not(.material-symbols-outlined) { font-family: var(--hinton-font) !important; }
 </style>
+<style id="hinton-brand-system">
+:root{--hinton-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{background:#000!important;color:#fff!important;font-family:var(--hinton-font)!important}
+body *:not(.material-symbols-outlined){font-family:var(--hinton-font)!important}
+body [class*="bg-cinema-"]{background-color:#080808!important;color:#fff!important}
+body [class*="bg-vfx-cyan"],body [class*="bg-director-crimson"],body [class*="bg-slate-amber"]{background-color:#E11D48!important;color:#fff!important}
+body [class*="text-cinema-"],body [class*="text-vfx-"],body [class*="text-on-"]{color:#fff!important}
+body [class*="border-cinema-"]{border-color:rgba(255,255,255,.16)!important}
+header{background:rgba(0,0,0,.78)!important;border-color:rgba(255,255,255,.16)!important;color:#fff!important;backdrop-filter:blur(22px)}
+header a,header button{color:#fff!important}
+header a[class*="bg-vfx-cyan"],header a[class*="bg-director-crimson"]{background:#E11D48!important;color:#fff!important}
+main{background:#000!important;color:#fff!important}
+section{border-color:rgba(255,255,255,.12)!important}
+article,[class*="card"],[class*="panel"]{border-color:rgba(255,255,255,.14)}
+a:hover{color:#FF2D55}
+footer{background:#000!important;color:rgba(255,255,255,.72)!important}
+button,[role="button"],input[type="submit"]{border-radius:999px}
+input,select,textarea{font-family:var(--hinton-font)!important;border-radius:10px}
+:focus-visible{outline:2px solid #E11D48!important;outline-offset:3px}
+@media(max-width:700px){header nav{display:none!important}}
+</style>
 </head>
 <body class="bg-cinema-bg text-cinema-ink font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
