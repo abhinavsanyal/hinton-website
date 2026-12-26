@@ -100,3 +100,11 @@
 ## 2026-10-04 — Align Meta contact intent measurement
 - WhatsApp and phone clicks now emit consent-gated Meta Contact events alongside existing GA4 and Google Ads measurement. Successful forms continue to emit Lead only after delivery; engagement remains separate.
 - Resend DNS is verified and a production-only, subdomain-scoped sending credential is configured in Vercel. No secrets committed.
+
+
+## 2026-12-26 — Hinton Short Film Challenge Season 1 landing page
+- Added the standalone `/short-film-challenge` campaign page with a storytelling-led funnel, confirmed ₹1,00,000 prize pool, Craft Awards, creator journey, evaluation approach, timeline, entry requirements and FAQs.
+- Page copy adapts to the Season 1 lifecycle (upcoming, submissions open, judging, results, complete) and revalidates every 15 minutes. Current dates resolve to submissions closed and the jury/results timeline.
+- Reuses the existing Hinton header, footer, visual tokens and showreel poster; adds page metadata, WebPage/BreadcrumbList/FAQPage JSON-LD and sitemap inclusion.
+- Runtime limit is intentionally not displayed: the supplied public page says 60 seconds while the internal execution plan says 1–3 minutes. Add the final approved duration before reusing this page for a live submission window.
+- No application endpoint was added because Season 1 submissions are closed; no unverified rules, client claims or hiring guarantees were introduced.

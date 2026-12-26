@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteConfig.url, changeFrequency: "monthly", priority: 1 },
     { url: `${siteConfig.url}/services`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteConfig.url}/work`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteConfig.url}/short-film-challenge`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/contact`, changeFrequency: "monthly", priority: 0.8 },
     ...["/about", "/blog", "/video-marketing-report"].map(path => ({ url: `${siteConfig.url}${path}` })),
     { url: `${siteConfig.url}/testimonials/trendloud` },
