@@ -60,6 +60,12 @@ export function generateMetadata({
       siteName,
       locale: "en_US",
       type: "website",
+      images: [{
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Hinton Studios — Human-directed AI filmmaking",
+      }],
     },
     twitter: {
       card: "summary_large_image",
@@ -67,6 +73,7 @@ export function generateMetadata({
       description,
       site: twitterHandle,
       creator: twitterHandle,
+      images: ["/twitter-image"],
     },
     manifest: "/manifest.webmanifest",
     robots: {
